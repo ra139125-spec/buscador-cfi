@@ -3,71 +3,604 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Consulta Completa CFI - Crédito Rural</title>
+  <title>Consulta Catálogo CFI | Crédito Rural</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    body { font-family: system-ui, -apple-system, sans-serif; background: #f4f6f8; color: #1f2937; margin: 0; padding: 24px; }
-    .container { max-width: 1200px; margin: 0 auto; background: #fff; padding: 24px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.06); }
-    h1 { margin-top: 0; font-size: 1.5rem; color: #065f46; }
-    .search-bar { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
-    input[type="text"] { flex: 1; min-width: 240px; padding: 10px 14px; border: 1px solid #d1d5db; border-radius: 6px; font-size: 1rem; }
-    button { padding: 10px 18px; border: none; border-radius: 6px; font-size: 0.95rem; font-weight: 600; cursor: pointer; }
-    .btn-primary { background: #059669; color: #fff; }
-    .btn-primary:hover { background: #047857; }
-    .btn-secondary { background: #2563eb; color: #fff; }
-    .btn-secondary:hover { background: #1d4ed8; }
-    .btn-secondary:disabled, .btn-primary:disabled { background: #9ca3af; cursor: not-allowed; }
-    .status { margin: 12px 0; font-size: 0.95rem; color: #374151; font-weight: 500; }
-    .filter-bar { display: none; gap: 10px; margin-bottom: 16px; flex-wrap: wrap; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; margin-top: 8px; }
-    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #e5e7eb; }
-    th { background: #f9fafb; font-weight: 600; position: sticky; top: 0; }
-    tr:hover { background: #f3f4f6; }
-    .badge { display: inline-block; padding: 3px 8px; border-radius: 12px; font-size: 0.8rem; font-weight: 600; }
-    .badge-ok { background: #d1fae5; color: #065f46; }
-    .badge-warn { background: #fee2e2; color: #991b1b; }
-    .table-wrap { max-height: 65vh; overflow-y: auto; border: 1px solid #e5e7eb; border-radius: 6px; }
+    :root {
+      --bndes-green: #005C2B;
+      --bndes-green-dark: #00421F;
+      --bndes-lime: #78BE20;
+      --bg-page: #F2F5F3;
+      --bg-card: #FFFFFF;
+      --text-main: #1E293B;
+      --text-muted: #64748B;
+      --border-color: #E2E8F0;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      margin: 0;
+      padding: 0;
+      line-height: 1.5;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--bndes-green-dark) 0%, var(--bndes-green) 100%);
+      color: #FFFFFF;
+      padding: 28px 24px 48px;
+      border-bottom: 4px solid var(--bndes-lime);
+    }
+
+    .header-content {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-badge {
+      background: var(--bndes-lime);
+      color: var(--bndes-green-dark);
+      font-weight: 800;
+      font-size: 0.9rem;
+      padding: 6px 10px;
+      border-radius: 6px;
+      letter-spacing: 0.5px;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+    }
+
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 0.88rem;
+      color: rgba(255, 255, 255, 0.82);
+    }
+
+    main {
+      max-width: 1280px;
+      margin: -28px auto 40px;
+      padding: 0 20px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0, 40, 20, 0.07);
+      padding: 24px;
+      border: 1px solid rgba(0, 92, 43, 0.08);
+    }
+
+    .search-bar {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .input-wrapper {
+      flex: 1;
+      min-width: 240px;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1.5px solid var(--border-color);
+      border-radius: 8px;
+      font-size: 0.98rem;
+      font-family: inherit;
+      color: var(--text-main);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input[type="text"]:focus {
+      outline: none;
+      border-color: var(--bndes-green);
+      box-shadow: 0 0 0 3px rgba(0, 92, 43, 0.12);
+    }
+
+    button {
+      padding: 12px 20px;
+      border: none;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: background-color 0.2s, transform 0.1s;
+    }
+
+    button:active:not(:disabled) { transform: scale(0.98); }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .btn-primary {
+      background-color: var(--bndes-green);
+      color: #FFFFFF;
+    }
+    .btn-primary:hover:not(:disabled) { background-color: var(--bndes-green-dark); }
+
+    .btn-export {
+      background-color: #FFFFFF;
+      color: var(--bndes-green);
+      border: 1.5px solid var(--bndes-green);
+    }
+    .btn-export:hover:not(:disabled) { background-color: #F0F9F4; }
+
+    .status-area { margin-top: 16px; }
+    .status-text {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .progress-track {
+      display: none;
+      width: 100%;
+      height: 6px;
+      background: #E2E8F0;
+      border-radius: 99px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--bndes-green), var(--bndes-lime));
+      transition: width 0.25s ease;
+    }
+
+    .controls-bar {
+      display: none;
+      margin-top: 20px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border-color);
+      gap: 14px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .stats {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .stat-pill {
+      background: #F8FAFC;
+      border: 1px solid var(--border-color);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+    .stat-pill strong { color: var(--text-main); margin-left: 4px; }
+    .stat-pill.highlight {
+      background: #ECFDF5;
+      border-color: #A7F3D0;
+      color: var(--bndes-green-dark);
+    }
+    .stat-pill.highlight strong { color: var(--bndes-green); }
+
+    .local-filters {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex: 1;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+    }
+
+    .local-filters input[type="text"] {
+      padding: 9px 14px;
+      font-size: 0.9rem;
+      max-width: 300px;
+    }
+
+    .checkbox-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      user-select: none;
+      padding: 8px 12px;
+      background: #F8FAFC;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+    }
+    .checkbox-label input {
+      accent-color: var(--bndes-green);
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+    }
+
+    /* Botões de alternância Cards / Tabela */
+    .view-toggle {
+      display: inline-flex;
+      background: #F1F5F9;
+      padding: 3px;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+    }
+
+    .view-btn {
+      padding: 6px 12px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      background: transparent;
+      color: var(--text-muted);
+      border-radius: 6px;
+    }
+
+    .view-btn.active {
+      background: #FFFFFF;
+      color: var(--bndes-green);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    }
+
+    /* Grade de Cards (Estilo BNDES) */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 18px;
+      margin-top: 20px;
+    }
+
+    .product-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0, 66, 31, 0.08);
+      border-color: #B7DEC9;
+    }
+
+    .product-img-box {
+      height: 180px;
+      background: #F8FAFC;
+      border-bottom: 1px solid #F1F5F9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      padding: 12px;
+    }
+
+    .product-img-box img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+
+    .no-img {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      color: #94A3B8;
+      font-size: 0.8rem;
+    }
+
+    .card-badge-pos {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+    }
+
+    .product-body {
+      padding: 14px 16px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+
+    .product-title {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin: 0;
+      line-height: 1.35;
+    }
+
+    .product-fabricante {
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: var(--bndes-green);
+      margin: 0;
+    }
+
+    .product-meta {
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px solid #F1F5F9;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Tabela */
+    .table-wrap {
+      display: none;
+      margin-top: 18px;
+      max-height: 65vh;
+      overflow-y: auto;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+
+    thead th {
+      background: #F8FAFC;
+      color: var(--bndes-green-dark);
+      font-weight: 600;
+      text-align: left;
+      padding: 12px 14px;
+      border-bottom: 2px solid var(--border-color);
+      position: sticky;
+      top: 0;
+      z-index: 1;
+      white-space: nowrap;
+    }
+
+    tbody td {
+      padding: 10px 14px;
+      border-bottom: 1px solid #F1F5F9;
+      vertical-align: middle;
+    }
+
+    tbody tr:hover { background-color: #F7FBF8; }
+
+    .thumb-img {
+      width: 48px;
+      height: 48px;
+      object-fit: contain;
+      background: #F8FAFC;
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      padding: 2px;
+    }
+
+    .code-btn {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 600;
+      color: var(--bndes-green);
+      background: #ECFDF5;
+      border: 1px solid #D1FAE5;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    .code-btn:hover { background: #D1FAE5; }
+
+    .ncm-text {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 99px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .badge-ok { background: #DCFCE7; color: #166534; }
+    .badge-warn { background: #FEE2E2; color: #991B1B; }
+
+    .empty-state {
+      text-align: center;
+      padding: 48px 20px;
+      color: var(--text-muted);
+      grid-column: 1 / -1;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--bndes-green-dark);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all 0.2s ease;
+      pointer-events: none;
+      z-index: 100;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
   </style>
 </head>
 <body>
-  <div class="container">
-    <h1>Consulta Completa BNDES CFI</h1>
 
-    <div class="search-bar">
-      <input type="text" id="keyword" placeholder="Digite o produto (ex: Trator, Colheitadeira, Pulverizador)..." />
-      <button class="btn-primary" id="btnBuscar" onclick="buscarTudo()">Buscar Lista Completa</button>
-      <button class="btn-secondary" id="btnExportar" onclick="exportarCSV()" disabled>Exportar Excel (CSV)</button>
+  <header>
+    <div class="header-content">
+      <div class="brand">
+        <div class="brand-badge">CFI</div>
+        <div>
+          <h1>Consulta Catálogo BNDES CFI</h1>
+          <p>Pesquisa completa de bens financiáveis para operações de Crédito Rural</p>
+        </div>
+      </div>
     </div>
+  </header>
 
-    <div class="status" id="status">Digite um produto para consultar a base oficial do BNDES CFI.</div>
+  <main>
+    <div class="card">
+      <div class="search-bar">
+        <div class="input-wrapper">
+          <input type="text" id="keyword" placeholder="Digite o equipamento ou código (ex: Trator, Colheitadeira, Pulverizador, Plantadeira)..." />
+        </div>
+        <button class="btn-primary" id="btnBuscar" onclick="buscarTudo()">
+          Buscar Lista Completa
+        </button>
+        <button class="btn-export" id="btnExportar" onclick="exportarCSV()" disabled>
+          Exportar Excel (CSV)
+        </button>
+      </div>
 
-    <div class="filter-bar" id="filterBar">
-      <input type="text" id="filtroLocal" placeholder="Filtrar resultados por fabricante, modelo, NCM ou código FINAME..." oninput="renderizarTabela()" />
+      <div class="status-area">
+        <div class="status-text" id="status">Digite um produto acima para consultar diretamente na base do BNDES.</div>
+        <div class="progress-track" id="progressTrack">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+
+      <div class="controls-bar" id="controlsBar">
+        <div class="stats">
+          <div class="stat-pill">Total: <strong id="statTotal">0</strong></div>
+          <div class="stat-pill highlight">Financiáveis: <strong id="statFinanciaveis">0</strong></div>
+          <div class="stat-pill">Exibindo: <strong id="statExibindo">0</strong></div>
+        </div>
+
+        <div class="local-filters">
+          <input type="text" id="filtroLocal" placeholder="Filtrar fabricante, modelo, NCM ou FINAME..." oninput="renderizar()" />
+          <label class="checkbox-label">
+            <input type="checkbox" id="apenasFinanciaveis" onchange="renderizar()" />
+            Apenas Financiáveis
+          </label>
+          <div class="view-toggle">
+            <button class="view-btn active" id="btnViewCards" onclick="mudarVisualizacao('cards')">Cards</button>
+            <button class="view-btn" id="btnViewTabela" onclick="mudarVisualizacao('tabela')">Tabela</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modo Cards -->
+      <div class="cards-grid" id="cardsGrid">
+        <div class="empty-state">
+          Nenhum dado carregado ainda. Faça uma pesquisa acima para listar os itens.
+        </div>
+      </div>
+
+      <!-- Modo Tabela -->
+      <div class="table-wrap" id="tableWrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Foto</th>
+              <th>Cód. FINAME</th>
+              <th>NCM</th>
+              <th>Produto</th>
+              <th>Modelo</th>
+              <th>Fabricante</th>
+              <th>CNPJ</th>
+              <th>Situação</th>
+            </tr>
+          </thead>
+          <tbody id="tabelaCorpo"></tbody>
+        </table>
+      </div>
     </div>
+  </main>
 
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>Cód. FINAME</th>
-            <th>NCM</th>
-            <th>Produto</th>
-            <th>Modelo</th>
-            <th>Fabricante</th>
-            <th>CNPJ</th>
-            <th>Situação</th>
-          </tr>
-        </thead>
-        <tbody id="tabelaCorpo"></tbody>
-      </table>
-    </div>
-  </div>
+  <div class="toast" id="toast">Código FINAME copiado!</div>
 
   <script>
     let todosItens = [];
+    let itensFiltradosAtuais = [];
+    let modoVisualizacao = 'cards';
+
+    const ICONE_SEM_FOTO = `
+      <div class="no-img">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+          <circle cx="8.5" cy="8.5" r="1.5"></circle>
+          <polyline points="21 15 16 10 5 21"></polyline>
+        </svg>
+        <span>Sem imagem</span>
+      </div>
+    `;
 
     document.getElementById('keyword').addEventListener('keypress', (e) => {
       if (e.key === 'Enter') buscarTudo();
     });
+
+    function getFotoUrl(item) {
+      if (!item.possuiImagem || !item.codigoFiname) return null;
+      return `https://gateway.apis.bndes.gov.br/catalogoCFI/web/itemfinanciavel/${item.codigoFiname}/foto`;
+    }
+
+    function formatarCNPJ(cnpj) {
+      if (!cnpj) return '-';
+      const d = String(cnpj).replace(/\D/g, '');
+      if (d.length !== 14) return cnpj;
+      return d.replace(/^(\d{2})(\d{3})(\d{3})(\d{4})(\d{2})$/, '$1.$2.$3/$4-$5');
+    }
+
+    function copiarCodigo(codigo) {
+      if (!codigo) return;
+      navigator.clipboard.writeText(codigo);
+      const toast = document.getElementById('toast');
+      toast.textContent = `Código ${codigo} copiado!`;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2000);
+    }
+
+    function mudarVisualizacao(modo) {
+      modoVisualizacao = modo;
+      document.getElementById('btnViewCards').classList.toggle('active', modo === 'cards');
+      document.getElementById('btnViewTabela').classList.toggle('active', modo === 'tabela');
+      document.getElementById('cardsGrid').style.display = modo === 'cards' ? 'grid' : 'none';
+      document.getElementById('tableWrap').style.display = modo === 'tabela' ? 'block' : 'none';
+      renderizar();
+    }
 
     async function buscarTudo() {
       const keyword = document.getElementById('keyword').value.trim();
@@ -76,12 +609,20 @@
       const btnBuscar = document.getElementById('btnBuscar');
       const btnExportar = document.getElementById('btnExportar');
       const status = document.getElementById('status');
+      const progressTrack = document.getElementById('progressTrack');
+      const progressFill = document.getElementById('progressFill');
 
       todosItens = [];
       btnBuscar.disabled = true;
       btnExportar.disabled = true;
-      document.getElementById('filterBar').style.display = 'none';
-      document.getElementById('tabelaCorpo').innerHTML = '';
+      document.getElementById('controlsBar').style.display = 'none';
+      document.getElementById('filtroLocal').value = '';
+      document.getElementById('apenasFinanciaveis').checked = false;
+      progressTrack.style.display = 'block';
+      progressFill.style.width = '5%';
+
+      document.getElementById('cardsGrid').innerHTML = `<div class="empty-state">Consultando base oficial do BNDES...</div>`;
+      document.getElementById('tabelaCorpo').innerHTML = `<tr><td colspan="8" class="empty-state">Consultando base oficial do BNDES...</td></tr>`;
 
       const lote = 100;
       let inicio = 0;
@@ -103,41 +644,131 @@
 
           todosItens.push(...data.entidades);
           inicio += lote;
+
+          if (total > 0) {
+            const pct = Math.min(100, Math.round((todosItens.length / total) * 100));
+            progressFill.style.width = `${pct}%`;
+          }
         }
 
-        status.textContent = `Concluído: ${todosItens.length} itens encontrados para "${keyword}".`;
+        progressFill.style.width = '100%';
+        setTimeout(() => { progressTrack.style.display = 'none'; }, 500);
+
+        status.textContent = `Consulta concluída para "${keyword}".`;
+
         if (todosItens.length > 0) {
           btnExportar.disabled = false;
-          document.getElementById('filterBar').style.display = 'flex';
+          document.getElementById('controlsBar').style.display = 'flex';
+          const financiaveis = todosItens.filter(i => (i.posicaoCadastral || '').toLowerCase().includes('financiável')).length;
+          document.getElementById('statTotal').textContent = todosItens.length;
+          document.getElementById('statFinanciaveis').textContent = financiaveis;
         }
-        renderizarTabela();
+
+        renderizar();
       } catch (err) {
+        progressTrack.style.display = 'none';
         status.textContent = `Erro: ${err.message}`;
+        document.getElementById('cardsGrid').innerHTML = `<div class="empty-state">Não foi possível carregar os dados. Tente novamente.</div>`;
       } finally {
         btnBuscar.disabled = false;
       }
     }
 
-    function renderizarTabela() {
+    function renderizar() {
       const filtro = document.getElementById('filtroLocal').value.toLowerCase().trim();
-      const corpo = document.getElementById('tabelaCorpo');
+      const soFinanciaveis = document.getElementById('apenasFinanciaveis').checked;
 
-      const filtrados = todosItens.filter(item => {
+      itensFiltradosAtuais = todosItens.filter(item => {
+        const isFinanciavel = (item.posicaoCadastral || '').toLowerCase().includes('financiável');
+        if (soFinanciaveis && !isFinanciavel) return false;
         if (!filtro) return true;
+
         const texto = `${item.codigoFiname} ${item.numeroNcm} ${item.nomeItem} ${item.modeloItem} ${item.fabricante} ${item.cnpjFabricante} ${item.posicaoCadastral}`.toLowerCase();
         return texto.includes(filtro);
       });
 
-      corpo.innerHTML = filtrados.map(item => {
+      document.getElementById('statExibindo').textContent = itensFiltradosAtuais.length;
+
+      if (modoVisualizacao === 'cards') {
+        renderizarCards();
+      } else {
+        renderizarTabela();
+      }
+    }
+
+    function renderizarCards() {
+      const grid = document.getElementById('cardsGrid');
+      if (itensFiltradosAtuais.length === 0) {
+        grid.innerHTML = `<div class="empty-state">Nenhum item encontrado com os filtros aplicados.</div>`;
+        return;
+      }
+
+      grid.innerHTML = itensFiltradosAtuais.map(item => {
         const ok = (item.posicaoCadastral || '').toLowerCase().includes('financiável');
+        const fotoUrl = getFotoUrl(item);
+        const imgHtml = fotoUrl
+          ? `<img src="${fotoUrl}" alt="${item.nomeItem || 'Produto'}" loading="lazy" onerror="this.parentElement.innerHTML = ICONE_SEM_FOTO + '<span class=\\'badge card-badge-pos ${ok ? 'badge-ok' : 'badge-warn'}\\'>${item.posicaoCadastral || '-'}</span>'">`
+          : ICONE_SEM_FOTO;
+
+        return `
+          <div class="product-card">
+            <div class="product-img-box">
+              ${imgHtml}
+              <span class="badge card-badge-pos ${ok ? 'badge-ok' : 'badge-warn'}">${item.posicaoCadastral || '-'}</span>
+            </div>
+            <div class="product-body">
+              <p class="product-fabricante">${item.fabricante || 'Fabricante não informado'}</p>
+              <h3 class="product-title">${item.nomeItem || '-'}</h3>
+              ${item.modeloItem ? `<div style="font-size: 0.83rem; color: var(--text-muted);">Modelo: ${item.modeloItem}</div>` : ''}
+              <div class="product-meta">
+                <div class="meta-row">
+                  <span>FINAME:</span>
+                  ${item.codigoFiname
+                    ? `<button class="code-btn" title="Clique para copiar" onclick="copiarCodigo('${item.codigoFiname}')">${item.codigoFiname}</button>`
+                    : '-'}
+                </div>
+                <div class="meta-row">
+                  <span>NCM:</span>
+                  <span class="ncm-text">${item.numeroNcm || '-'}</span>
+                </div>
+                <div class="meta-row">
+                  <span>CNPJ:</span>
+                  <span class="ncm-text">${formatarCNPJ(item.cnpjFabricante)}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderizarTabela() {
+      const corpo = document.getElementById('tabelaCorpo');
+      if (itensFiltradosAtuais.length === 0) {
+        corpo.innerHTML = `<tr><td colspan="8" class="empty-state">Nenhum item encontrado com os filtros aplicados.</td></tr>`;
+        return;
+      }
+
+      corpo.innerHTML = itensFiltradosAtuais.map(item => {
+        const ok = (item.posicaoCadastral || '').toLowerCase().includes('financiável');
+        const fotoUrl = getFotoUrl(item);
         return `
           <tr>
-            <td>${item.codigoFiname || '-'}</td>
-            <td>${item.numeroNcm || '-'}</td>
-            <td>${item.nomeItem || '-'}</td>
+            <td>
+              ${fotoUrl
+                ? `<img class="thumb-img" src="${fotoUrl}" alt="" loading="lazy" onerror="this.style.display='none'">`
+                : '<span style="color:#cbd5e1;font-size:0.75rem;">—</span>'}
+            </td>
+            <td>
+              ${item.codigoFiname
+                ? `<button class="code-btn" title="Clique para copiar" onclick="copiarCodigo('${item.codigoFiname}')">${item.codigoFiname}</button>`
+                : '-'}
+            </td>
+            <td class="ncm-text">${item.numeroNcm || '-'}</td>
+            <td><strong>${item.nomeItem || '-'}</strong></td>
             <td>${item.modeloItem || '-'}</td>
             <td>${item.fabricante || '-'}</td>
-            <td>${item.cnpjFabricante || '-'}</td>
+            <td class="ncm-text">${formatarCNPJ(item.cnpjFabricante)}</td>
             <td><span class="badge ${ok ? 'badge-ok' : 'badge-warn'}">${item.posicaoCadastral || '-'}</span></td>
           </tr>
         `;
@@ -145,15 +776,17 @@
     }
 
     function exportarCSV() {
-      const cabecalho = ['Codigo FINAME', 'NCM', 'Produto', 'Modelo', 'Fabricante', 'CNPJ Fabricante', 'Situacao'];
-      const linhas = todosItens.map(i => [
+      const lista = itensFiltradosAtuais.length ? itensFiltradosAtuais : todosItens;
+      const cabecalho = ['Codigo FINAME', 'NCM', 'Produto', 'Modelo', 'Fabricante', 'CNPJ Fabricante', 'Situacao', 'Link Foto'];
+      const linhas = lista.map(i => [
         i.codigoFiname || '',
         i.numeroNcm || '',
         i.nomeItem || '',
         i.modeloItem || '',
         i.fabricante || '',
-        i.cnpjFabricante || '',
-        i.posicaoCadastral || ''
+        formatarCNPJ(i.cnpjFabricante),
+        i.posicaoCadastral || '',
+        getFotoUrl(i) || ''
       ].map(v => `"${String(v).replace(/"/g, '""')}"`).join(';'));
 
       const csv = '\uFEFF' + [cabecalho.join(';'), ...linhas].join('\n');
