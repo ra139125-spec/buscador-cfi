@@ -3,899 +3,1581 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CAPITAL FARM INSIGHTS — Solução e inovação para a sua terra</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+  <title>Consulta Catálogo CFI | Crédito Rural</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bndes-dark: #004225;
-      --bndes-main: #00703c;
-      --wheat-light: #f3df9e;
-      --wheat-main: #e8c76b;
-      --gold-metal: #c59b38;
-      --gold-dark: #9e7823;
+      --bndes-green: #005C2B;
+      --bndes-green-dark: #00421F;
+      --bndes-lime: #78BE20;
+      --bg-page: #F2F5F3;
+      --bg-card: #FFFFFF;
+      --text-main: #1E293B;
+      --text-muted: #64748B;
+      --border-color: #E2E8F0;
     }
+
+    * { box-sizing: border-box; }
+
     body {
-      background-color: #f6f7f4;
-      color: #1c2822;
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      margin: 0;
+      padding: 0;
+      line-height: 1.5;
     }
-    .header-gradient {
-      background: linear-gradient(135deg, #00351d 0%, #00582f 55%, #00703c 100%);
-      border-bottom: 3px solid var(--gold-metal);
+
+    header {
+      background: linear-gradient(135deg, var(--bndes-green-dark) 0%, var(--bndes-green) 100%);
+      color: #FFFFFF;
+      padding: 28px 24px 48px;
+      border-bottom: 4px solid var(--bndes-lime);
     }
-    .gold-border {
-      border-color: var(--gold-metal);
+
+    .header-content {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
     }
-    .gold-accent-bar {
-      background: linear-gradient(90deg, var(--gold-dark), var(--wheat-main), var(--gold-metal));
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
     }
-    .btn-primary {
-      background: linear-gradient(135deg, #00582f 0%, #00703c 100%);
-      color: #fff;
-      transition: all 0.2s ease;
-    }
-    .btn-primary:hover {
-      background: linear-gradient(135deg, #004225 0%, #005c31 100%);
-      transform: translateY(-1px);
-    }
-    .btn-gold {
-      background: linear-gradient(135deg, #b58d2e 0%, #d4af4c 50%, #a88024 100%);
-      color: #142218;
-      font-weight: 700;
-      transition: all 0.2s ease;
-    }
-    .btn-gold:hover {
-      filter: brightness(1.06);
-      transform: translateY(-1px);
-    }
-    .tab-active {
-      border-bottom: 3px solid var(--gold-metal);
-      color: var(--bndes-dark);
-      font-weight: 700;
-    }
-    .porte-pill-active {
-      background: linear-gradient(135deg, #c59b38, #e8c76b);
-      color: #00351d;
+
+    .brand-badge {
+      background: var(--bndes-lime);
+      color: var(--bndes-green-dark);
       font-weight: 800;
-      box-shadow: 0 2px 8px rgba(197, 155, 56, 0.35);
+      font-size: 0.9rem;
+      padding: 6px 10px;
+      border-radius: 6px;
+      letter-spacing: 0.5px;
     }
-    .card-hover {
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: -0.3px;
     }
-    .card-hover:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 12px 24px -8px rgba(0, 66, 37, 0.16);
+
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 0.88rem;
+      color: rgba(255, 255, 255, 0.82);
+    }
+
+    /* Abas no cabeçalho */
+    .header-tabs {
+      display: inline-flex;
+      background: rgba(0, 0, 0, 0.22);
+      padding: 4px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      gap: 4px;
+    }
+
+    .tab-btn {
+      padding: 9px 16px;
+      border-radius: 7px;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.85);
+      font-size: 0.88rem;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      transition: background-color 0.2s, color 0.2s;
+    }
+
+    .tab-btn:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: #FFFFFF;
+    }
+
+    .tab-btn.active {
+      background: var(--bndes-lime);
+      color: var(--bndes-green-dark);
+    }
+
+    /* Menu suspenso centralizado na lateral esquerda */
+    .left-floating-menu {
+      position: fixed;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 95;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .groups-trigger {
+      background: var(--bndes-green);
+      color: #FFFFFF;
+      border: 2px solid var(--bndes-lime);
+      border-radius: 10px;
+      padding: 12px 11px;
+      box-shadow: 0 6px 20px rgba(0, 66, 31, 0.22);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      cursor: pointer;
+      transition: background-color 0.2s, transform 0.15s;
+    }
+
+    .groups-trigger:hover {
+      background: var(--bndes-green-dark);
+    }
+
+    .groups-dropdown {
+      display: none;
+      width: 245px;
+      max-height: 70vh;
+      overflow-y: auto;
+      background: #FFFFFF;
+      border: 1px solid rgba(0, 92, 43, 0.18);
+      border-radius: 12px;
+      box-shadow: 0 12px 32px rgba(0, 40, 20, 0.18);
+      padding: 10px;
+    }
+
+    .groups-dropdown.open {
+      display: block;
+    }
+
+    .groups-dropdown-header {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--bndes-green);
+      padding: 6px 10px 8px;
+      border-bottom: 1px solid var(--border-color);
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .group-item {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      color: var(--text-main);
+      padding: 9px 10px;
+      border-radius: 7px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border: none;
+      cursor: pointer;
+      transition: background-color 0.15s, color 0.15s;
+    }
+
+    .group-item:hover {
+      background: #ECFDF5;
+      color: var(--bndes-green-dark);
+    }
+
+    .group-item.active {
+      background: #DCFCE7;
+      color: var(--bndes-green-dark);
+      font-weight: 700;
+    }
+
+    .group-tag {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    main {
+      max-width: 1280px;
+      margin: -28px auto 40px;
+      padding: 0 20px;
+    }
+
+    .tab-panel {
+      display: none;
+    }
+    .tab-panel.active {
+      display: block;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0, 40, 20, 0.07);
+      padding: 24px;
+      border: 1px solid rgba(0, 92, 43, 0.08);
+    }
+
+    .search-bar {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .input-wrapper {
+      flex: 1;
+      min-width: 240px;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    select {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1.5px solid var(--border-color);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      color: var(--text-main);
+      background: #FFFFFF;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input[type="text"]:focus,
+    input[type="number"]:focus,
+    select:focus {
+      outline: none;
+      border-color: var(--bndes-green);
+      box-shadow: 0 0 0 3px rgba(0, 92, 43, 0.12);
+    }
+
+    button {
+      padding: 12px 20px;
+      border: none;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: background-color 0.2s, transform 0.1s;
+    }
+
+    button:active:not(:disabled) { transform: scale(0.98); }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .btn-primary {
+      background-color: var(--bndes-green);
+      color: #FFFFFF;
+    }
+    .btn-primary:hover:not(:disabled) { background-color: var(--bndes-green-dark); }
+
+    .btn-export {
+      background-color: #FFFFFF;
+      color: var(--bndes-green);
+      border: 1.5px solid var(--bndes-green);
+    }
+    .btn-export:hover:not(:disabled) { background-color: #F0F9F4; }
+
+    .status-area { margin-top: 16px; }
+    .status-text {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+    .status-text.error {
+      color: #991B1B;
+      background: #FEF2F2;
+      border: 1px solid #FECACA;
+      padding: 10px 14px;
+      border-radius: 8px;
+    }
+
+    .progress-track {
+      display: none;
+      width: 100%;
+      height: 6px;
+      background: #E2E8F0;
+      border-radius: 99px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--bndes-green), var(--bndes-lime));
+      transition: width 0.25s ease;
+    }
+
+    .controls-bar {
+      display: none;
+      margin-top: 20px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border-color);
+      gap: 14px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .stats {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .stat-pill {
+      background: #F8FAFC;
+      border: 1px solid var(--border-color);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+    .stat-pill strong { color: var(--text-main); margin-left: 4px; }
+    .stat-pill.highlight {
+      background: #ECFDF5;
+      border-color: #A7F3D0;
+      color: var(--bndes-green-dark);
+    }
+    .stat-pill.highlight strong { color: var(--bndes-green); }
+
+    .local-filters {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex: 1;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+    }
+
+    .local-filters input[type="text"] {
+      padding: 9px 14px;
+      font-size: 0.9rem;
+      max-width: 300px;
+    }
+
+    .checkbox-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      user-select: none;
+      padding: 8px 12px;
+      background: #F8FAFC;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+    }
+    .checkbox-label input {
+      accent-color: var(--bndes-green);
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+    }
+
+    .view-toggle {
+      display: inline-flex;
+      background: #F1F5F9;
+      padding: 3px;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+    }
+
+    .view-btn {
+      padding: 6px 12px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      background: transparent;
+      color: var(--text-muted);
+      border-radius: 6px;
+    }
+
+    .view-btn.active {
+      background: #FFFFFF;
+      color: var(--bndes-green);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 18px;
+      margin-top: 20px;
+    }
+
+    .product-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0, 66, 31, 0.08);
+      border-color: #B7DEC9;
+    }
+
+    .product-img-box {
+      height: 180px;
+      background: #F8FAFC;
+      border-bottom: 1px solid #F1F5F9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      padding: 12px;
+    }
+
+    .product-img-box img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+
+    .no-img {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      color: #94A3B8;
+      font-size: 0.8rem;
+    }
+
+    .card-badge-pos {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+    }
+
+    .product-body {
+      padding: 14px 16px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+
+    .product-title {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin: 0;
+      line-height: 1.35;
+    }
+
+    .product-fabricante {
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: var(--bndes-green);
+      margin: 0;
+    }
+
+    .product-meta {
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px solid #F1F5F9;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .table-wrap {
+      display: none;
+      margin-top: 18px;
+      max-height: 65vh;
+      overflow-y: auto;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+
+    thead th {
+      background: #F8FAFC;
+      color: var(--bndes-green-dark);
+      font-weight: 600;
+      text-align: left;
+      padding: 12px 14px;
+      border-bottom: 2px solid var(--border-color);
+      position: sticky;
+      top: 0;
+      z-index: 1;
+      white-space: nowrap;
+    }
+
+    tbody td {
+      padding: 10px 14px;
+      border-bottom: 1px solid #F1F5F9;
+      vertical-align: middle;
+    }
+
+    tbody tr:hover { background-color: #F7FBF8; }
+
+    .thumb-img {
+      width: 48px;
+      height: 48px;
+      object-fit: contain;
+      background: #F8FAFC;
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      padding: 2px;
+    }
+
+    .code-btn {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 600;
+      color: var(--bndes-green);
+      background: #ECFDF5;
+      border: 1px solid #D1FAE5;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    .code-btn:hover { background: #D1FAE5; }
+
+    .ncm-text {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 99px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .badge-ok { background: #DCFCE7; color: #166534; }
+    .badge-warn { background: #FEE2E2; color: #991B1B; }
+    .badge-info { background: #DBEAFE; color: #1E40AF; }
+
+    .empty-state {
+      text-align: center;
+      padding: 48px 20px;
+      color: var(--text-muted);
+      grid-column: 1 / -1;
+    }
+
+    /* Estilos da Aba Enquadramento */
+    .enq-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .enq-header h2 {
+      margin: 0;
+      font-size: 1.2rem;
+      color: var(--bndes-green-dark);
+    }
+
+    .enq-header p {
+      margin: 4px 0 0;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .enq-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .form-hint {
+      font-size: 0.77rem;
+      color: var(--text-muted);
+    }
+
+    .enq-actions {
+      margin-top: 20px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .enq-results {
+      margin-top: 24px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border-color);
+      display: none;
+    }
+
+    .enq-summary-banner {
+      background: linear-gradient(135deg, #ECFDF5 0%, #F7FEE7 100%);
+      border: 1px solid #A7F3D0;
+      border-left: 5px solid var(--bndes-green);
+      border-radius: 10px;
+      padding: 18px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .enq-class-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--bndes-green);
+    }
+
+    .enq-class-title {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--bndes-green-dark);
+      margin: 2px 0 4px;
+    }
+
+    .enq-class-desc {
+      font-size: 0.88rem;
+      color: var(--text-main);
+      margin: 0;
+    }
+
+    .programs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .program-card {
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 16px;
+      background: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .program-card.eligible {
+      border-color: #86EFAC;
+      background: #FAFFFC;
+    }
+
+    .program-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .program-card h3 {
+      margin: 0;
+      font-size: 0.98rem;
+      color: var(--text-main);
+    }
+
+    .criteria-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.83rem;
+      color: var(--text-muted);
+    }
+
+    .criteria-list li {
+      display: flex;
+      gap: 6px;
+      align-items: flex-start;
+    }
+
+    .config-box {
+      margin-top: 16px;
+      background: #F8FAFC;
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+
+    .config-box summary {
+      cursor: pointer;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--bndes-green);
+      user-select: none;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--bndes-green-dark);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all 0.2s ease;
+      pointer-events: none;
+      z-index: 100;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 900px) {
+      .left-floating-menu {
+        left: 8px;
+      }
+      .groups-trigger {
+        padding: 10px 8px;
+        font-size: 0.72rem;
+      }
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col">
+<body>
 
-  <!-- CABEÇALHO -->
-  <header class="header-gradient text-white shadow-lg">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col md:flex-row items-center justify-between gap-4">
-      <div class="flex items-center gap-4">
-        <div class="w-14 h-14 rounded-xl bg-[#002e19]/80 border-2 border-[#c59b38] flex flex-col items-center justify-center shadow-inner shrink-0">
-          <svg class="w-6 h-6 text-[#e8c76b]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 22V2"/>
-            <path d="M12 6c2.5-2 5-1.5 5 1s-2.5 3-5 1"/>
-            <path d="M12 6C9.5 4 7 4.5 7 7s2.5 3 5 1"/>
-            <path d="M12 12c2.5-2 5-1.5 5 1s-2.5 3-5 1"/>
-            <path d="M12 12c-2.5-2-5-1.5-5 1s2.5 3 5 1"/>
-            <path d="M12 18c2.5-2 5-1.5 5 1s-2.5 3-5 1"/>
-            <path d="M12 18c-2.5-2-5-1.5-5 1s2.5 3 5 1"/>
-          </svg>
-          <span class="text-[11px] font-black tracking-widest text-[#f3df9e] -mt-0.5">CFI</span>
-        </div>
+  <!-- Menu suspenso centralizado na lateral esquerda (Grupos de Produtos) -->
+  <aside class="left-floating-menu" id="leftFloatingMenu">
+    <button class="groups-trigger" id="btnGroupsToggle" onclick="toggleGruposMenu()" title="Filtrar por grupo de máquinas e equipamentos">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <line x1="3" y1="6" x2="21" y2="6"></line>
+        <line x1="3" y1="12" x2="21" y2="12"></line>
+        <line x1="3" y1="18" x2="21" y2="18"></line>
+      </svg>
+      <span>Grupos</span>
+    </button>
+
+    <div class="groups-dropdown" id="groupsDropdown">
+      <div class="groups-dropdown-header">
+        <span>Grupos de Produtos</span>
+        <span style="font-size: 0.7rem; color: var(--text-muted); font-weight: 500;">CFI Rural</span>
+      </div>
+      <div id="groupsList"></div>
+    </div>
+  </aside>
+
+  <header>
+    <div class="header-content">
+      <div class="brand">
+        <div class="brand-badge">CFI</div>
         <div>
-          <h1 class="text-2xl sm:text-3xl font-extrabold tracking-wide text-white leading-tight">
-            CAPITAL FARM INSIGHTS
-          </h1>
-          <p class="text-sm sm:text-base text-[#f3df9e] font-medium tracking-wide">
-            Solução e inovação para a sua terra
-          </p>
+          <h1>Consulta Catálogo BNDES CFI</h1>
+          <p>Pesquisa completa de bens financiáveis para operações de Crédito Rural</p>
         </div>
       </div>
 
-      <div class="flex items-center gap-3 text-xs sm:text-sm">
-        <span id="badge-api-status" class="px-3 py-1.5 rounded-full bg-white/10 border border-[#e8c76b]/40 text-[#f3df9e] font-medium flex items-center gap-2">
-          <span class="w-2 h-2 rounded-full bg-[#e8c76b] animate-pulse"></span>
-          Conectando à API BNDES CFI...
-        </span>
-      </div>
+      <nav class="header-tabs" aria-label="Navegação principal">
+        <button class="tab-btn active" id="tabBtnCatalogo" onclick="mudarAba('catalogo')">Catálogo CFI</button>
+        <button class="tab-btn" id="tabBtnEnquadramento" onclick="mudarAba('enquadramento')">Enquadramento</button>
+      </nav>
     </div>
   </header>
 
-  <!-- NAVEGAÇÃO PRINCIPAL -->
-  <nav class="bg-white border-b border-gray-200 sticky top-0 z-30 shadow-sm">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
-      <div class="flex gap-6">
-        <button id="tab-catalogo" onclick="alternarAba('catalogo')" class="py-4 px-2 text-sm sm:text-base tab-active">
-          Catálogo BNDES CFI
-        </button>
-        <button id="tab-simulador" onclick="alternarAba('simulador')" class="py-4 px-2 text-sm sm:text-base text-gray-500 hover:text-[#004225]">
-          Simulador de Crédito Rural
-        </button>
-      </div>
-      <div class="hidden sm:flex items-center gap-2 text-xs text-gray-500">
-        <span>Ano Agrícola 2026/2027</span>
-        <span class="text-[#c59b38]">•</span>
-        <span>Porte ativo: <strong id="header-porte-label" class="text-[#004225]">PRONAF</strong></span>
-      </div>
-    </div>
-  </nav>
-
-  <!-- CONTEÚDO PRINCIPAL -->
-  <main class="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-6 flex-1 pb-24">
-
-    <!-- ABA 1: CATÁLOGO -->
-    <section id="secao-catalogo" class="space-y-6">
-      <!-- Barra de Busca e Filtros -->
-      <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-5">
-        <form onsubmit="event.preventDefault(); executarBusca();" class="grid grid-cols-1 md:grid-cols-12 gap-3">
-          <div class="md:col-span-6">
-            <label class="block text-xs font-semibold text-gray-600 mb-1">Buscar máquina, equipamento, fabricante ou código CFI</label>
-            <input
-              id="input-busca"
-              type="text"
-              value="Trator"
-              placeholder="Ex.: Trator, Colheitadeira, Pivô, Silo, Pulverizador..."
-              class="w-full px-4 py-2.5 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-[#00703c] text-sm"
-            />
+  <main>
+    <!-- ABA 1: CATÁLOGO CFI (Original preservado) -->
+    <section class="tab-panel active" id="panelCatalogo">
+      <div class="card">
+        <div class="search-bar">
+          <div class="input-wrapper">
+            <input type="text" id="keyword" placeholder="Digite o equipamento ou código FINAME (ex: Trator, Colheitadeira, Pulverizador, Plantadeira)..." />
           </div>
-          <div class="md:col-span-2">
-            <label class="block text-xs font-semibold text-gray-600 mb-1">Categoria</label>
-            <select id="filtro-categoria" onchange="aplicarFiltrosLocais()" class="w-full px-3 py-2.5 rounded-xl border border-gray-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-[#00703c]">
-              <option value="">Todas</option>
-            </select>
-          </div>
-          <div class="md:col-span-2">
-            <label class="block text-xs font-semibold text-gray-600 mb-1">Fabricante</label>
-            <select id="filtro-fabricante" onchange="aplicarFiltrosLocais()" class="w-full px-3 py-2.5 rounded-xl border border-gray-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-[#00703c]">
-              <option value="">Todos</option>
-            </select>
-          </div>
-          <div class="md:col-span-2 flex items-end">
-            <button type="submit" class="w-full btn-primary py-2.5 px-4 rounded-xl text-sm font-bold shadow-sm">
-              Buscar Catálogo
-            </button>
-          </div>
-        </form>
-
-        <!-- Barra de status e alternância de visualização -->
-        <div class="mt-4 pt-4 border-t border-gray-100 flex flex-wrap items-center justify-between gap-3">
-          <div class="text-sm text-gray-600">
-            <span id="contador-resultados" class="font-bold text-[#004225]">Carregando itens...</span>
-            <span id="subinfo-fonte" class="text-xs text-gray-500 ml-2"></span>
-          </div>
-          <div class="flex items-center gap-2">
-            <button id="btn-view-cards" onclick="mudarModoVisualizacao('cards')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-[#004225] text-white">
-              Cards
-            </button>
-            <button id="btn-view-tabela" onclick="mudarModoVisualizacao('tabela')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-gray-100 text-gray-700 hover:bg-gray-200">
-              Tabela
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Estado de Carregamento -->
-      <div id="estado-loading" class="hidden py-16 text-center">
-        <div class="inline-block w-10 h-10 border-4 border-[#e8c76b] border-t-[#004225] rounded-full animate-spin mb-3"></div>
-        <p class="text-sm font-semibold text-[#004225]">Consultando catálogo oficial do BNDES CFI...</p>
-      </div>
-
-      <!-- Estado de Erro -->
-      <div id="estado-erro" class="hidden bg-red-50 border border-red-200 rounded-2xl p-6 text-center space-y-3">
-        <p class="text-red-800 font-bold text-base">Não foi possível carregar os itens da API</p>
-        <p id="mensagem-erro-detalhe" class="text-sm text-red-700"></p>
-        <button onclick="executarBusca()" class="btn-primary px-5 py-2 rounded-xl text-sm font-bold">
-          Tentar novamente
-        </button>
-      </div>
-
-      <!-- Estado Vazio -->
-      <div id="estado-vazio" class="hidden bg-white border border-gray-200 rounded-2xl p-10 text-center space-y-2">
-        <p class="text-gray-800 font-bold text-base">Nenhum equipamento encontrado</p>
-        <p class="text-sm text-gray-500">Tente buscar por outro termo (ex.: Trator, Colheitadeira, Plantadeira, Silo).</p>
-      </div>
-
-      <!-- Grid de Cards -->
-      <div id="container-cards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
-
-      <!-- Tabela -->
-      <div id="container-tabela" class="hidden bg-white rounded-2xl shadow-sm border border-gray-200 overflow-x-auto">
-        <table class="w-full text-left border-collapse text-sm">
-          <thead>
-            <tr class="bg-[#004225] text-[#f3df9e] text-xs uppercase tracking-wider">
-              <th class="p-3.5">Código CFI</th>
-              <th class="p-3.5">Equipamento</th>
-              <th class="p-3.5">Fabricante</th>
-              <th class="p-3.5">Categoria</th>
-              <th class="p-3.5">Enquadramento (<span id="th-porte">PRONAF</span>)</th>
-              <th class="p-3.5 text-right">Ação</th>
-            </tr>
-          </thead>
-          <tbody id="tbody-catalogo" class="divide-y divide-gray-100"></tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- ABA 2: SIMULADOR -->
-    <section id="secao-simulador" class="hidden space-y-6">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <!-- Formulário do Simulador -->
-        <div class="lg:col-span-5 bg-white rounded-2xl shadow-sm border border-gray-200 p-6 space-y-4">
-          <div class="border-b border-gray-100 pb-3">
-            <h2 class="text-lg font-extrabold text-[#004225]">Parâmetros da Simulação</h2>
-            <p class="text-xs text-gray-500">Taxas atualizadas conforme Circulares BNDES 2026/2027</p>
-          </div>
-
-          <div>
-            <label class="block text-xs font-bold text-gray-700 mb-1">Bem / Equipamento (opcional)</label>
-            <input id="sim-bem" type="text" placeholder="Ex.: Trator Agrícola 75 CV" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm focus:ring-2 focus:ring-[#00703c] focus:outline-none" />
-          </div>
-
-          <div>
-            <label class="block text-xs font-bold text-gray-700 mb-1">Programa / Linha de Crédito</label>
-            <select id="sim-programa" onchange="aoSelecionarPrograma()" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 bg-white text-sm focus:ring-2 focus:ring-[#00703c] focus:outline-none"></select>
-            <p id="sim-programa-info" class="text-xs text-[#00703c] mt-1 font-medium"></p>
-          </div>
-
-          <div class="grid grid-cols-2 gap-3">
-            <div>
-              <label class="block text-xs font-bold text-gray-700 mb-1">Valor do Bem (R$)</label>
-              <input id="sim-valor" type="number" min="1000" step="1000" value="350000" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm focus:ring-2 focus:ring-[#00703c] focus:outline-none" />
-            </div>
-            <div>
-              <label class="block text-xs font-bold text-gray-700 mb-1">Entrada / Recursos Próprios (%)</label>
-              <input id="sim-entrada" type="number" min="0" max="90" step="1" value="20" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm focus:ring-2 focus:ring-[#00703c] focus:outline-none" />
-            </div>
-          </div>
-
-          <div class="grid grid-cols-3 gap-3">
-            <div>
-              <label class="block text-xs font-bold text-gray-700 mb-1">Taxa (% a.a.)</label>
-              <input id="sim-taxa" type="number" step="0.1" class="w-full px-3 py-2.5 rounded-xl border border-gray-300 text-sm bg-gray-50 font-bold text-[#004225]" />
-            </div>
-            <div>
-              <label class="block text-xs font-bold text-gray-700 mb-1">Prazo Total (anos)</label>
-              <input id="sim-prazo" type="number" min="1" max="15" value="7" class="w-full px-3 py-2.5 rounded-xl border border-gray-300 text-sm" />
-            </div>
-            <div>
-              <label class="block text-xs font-bold text-gray-700 mb-1">Carência (anos)</label>
-              <input id="sim-carencia" type="number" min="0" max="5" value="1" class="w-full px-3 py-2.5 rounded-xl border border-gray-300 text-sm" />
-            </div>
-          </div>
-
-          <div>
-            <label class="block text-xs font-bold text-gray-700 mb-1">Sistema de Amortização</label>
-            <select id="sim-sistema" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 bg-white text-sm">
-              <option value="SAC">SAC (Amortização Constante — padrão rural)</option>
-              <option value="PRICE">PRICE (Parcelas Fixas)</option>
-            </select>
-          </div>
-
-          <button onclick="calcularSimulacao()" class="w-full btn-gold py-3 rounded-xl text-sm shadow-md">
-            Calcular Financiamento
+          <button class="btn-primary" id="btnBuscar" onclick="buscarTudo()">
+            Buscar Lista Completa
+          </button>
+          <button class="btn-export" id="btnExportar" onclick="exportarCSV()" disabled>
+            Exportar Excel (CSV)
           </button>
         </div>
 
-        <!-- Resultado da Simulação -->
-        <div class="lg:col-span-7 space-y-5">
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div class="bg-white rounded-2xl p-4 border border-gray-200 shadow-sm">
-              <p class="text-xs text-gray-500 font-semibold">Valor Financiado</p>
-              <p id="res-financiado" class="text-xl font-extrabold text-[#004225] mt-1">R$ 0,00</p>
+        <div class="status-area">
+          <div class="status-text" id="status">Digite um produto acima ou selecione um grupo no menu lateral esquerdo para consultar na base do BNDES.</div>
+          <div class="progress-track" id="progressTrack">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+        </div>
+
+        <div class="controls-bar" id="controlsBar">
+          <div class="stats">
+            <div class="stat-pill">Total: <strong id="statTotal">0</strong></div>
+            <div class="stat-pill highlight">Financiáveis: <strong id="statFinanciaveis">0</strong></div>
+            <div class="stat-pill">Exibindo: <strong id="statExibindo">0</strong></div>
+          </div>
+
+          <div class="local-filters">
+            <input type="text" id="filtroLocal" placeholder="Filtrar fabricante, modelo, NCM ou FINAME..." oninput="renderizar()" />
+            <label class="checkbox-label">
+              <input type="checkbox" id="apenasFinanciaveis" onchange="renderizar()" />
+              Apenas Financiáveis
+            </label>
+            <div class="view-toggle">
+              <button class="view-btn active" id="btnViewCards" onclick="mudarVisualizacao('cards')">Cards</button>
+              <button class="view-btn" id="btnViewTabela" onclick="mudarVisualizacao('tabela')">Tabela</button>
             </div>
-            <div class="bg-white rounded-2xl p-4 border border-gray-200 shadow-sm">
-              <p class="text-xs text-gray-500 font-semibold">Total de Juros</p>
-              <p id="res-juros" class="text-xl font-extrabold text-[#9e7823] mt-1">R$ 0,00</p>
+          </div>
+        </div>
+
+        <!-- Modo Cards -->
+        <div class="cards-grid" id="cardsGrid">
+          <div class="empty-state">
+            Nenhum dado carregado ainda. Faça uma pesquisa acima ou escolha um grupo no menu à esquerda.
+          </div>
+        </div>
+
+        <!-- Modo Tabela -->
+        <div class="table-wrap" id="tableWrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Foto</th>
+                <th>Cód. FINAME</th>
+                <th>NCM</th>
+                <th>Produto</th>
+                <th>Modelo</th>
+                <th>Fabricante</th>
+                <th>CNPJ</th>
+                <th>Situação</th>
+              </tr>
+            </thead>
+            <tbody id="tabelaCorpo"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABA 2: ENQUADRAMENTO MCR -->
+    <section class="tab-panel" id="panelEnquadramento">
+      <div class="card">
+        <div class="enq-header">
+          <div>
+            <h2>Enquadramento do Beneficiário — Crédito Rural (MCR)</h2>
+            <p>Classificação de porte (MCR 1-2) e verificação de elegibilidade para PRONAF (MCR 10-2), PRONAMP (MCR 8-1) e linhas empresariais.</p>
+          </div>
+          <button class="btn-export" id="btnCopiarParecer" onclick="copiarParecer()" disabled>
+            Copiar Parecer
+          </button>
+        </div>
+
+        <div class="enq-grid">
+          <div class="form-group">
+            <label for="enqRba">Renda Bruta Agropecuária Anual (RBA)</label>
+            <input type="text" id="enqRba" placeholder="Ex: 450.000,00" oninput="calcularEnquadramento()" />
+            <span class="form-hint">Receita bruta anual da atividade rural (12 meses).</span>
+          </div>
+
+          <div class="form-group">
+            <label for="enqRendaNaoRural">Renda Bruta Não Agropecuária Anual</label>
+            <input type="text" id="enqRendaNaoRural" placeholder="Ex: 0,00" oninput="calcularEnquadramento()" />
+            <span class="form-hint">Outras rendas fora da atividade agropecuária.</span>
+          </div>
+
+          <div class="form-group">
+            <label for="enqTipoPessoa">Tipo de Beneficiário</label>
+            <select id="enqTipoPessoa" onchange="calcularEnquadramento()">
+              <option value="PF">Produtor Rural — Pessoa Física</option>
+              <option value="PJ">Produtor Rural — Pessoa Jurídica</option>
+              <option value="COOP">Cooperativa de Produção Agropecuária</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="enqCaf">Possui CAF / DAP ativa?</label>
+            <select id="enqCaf" onchange="calcularEnquadramento()">
+              <option value="nao">Não</option>
+              <option value="sim">Sim (Agricultura Familiar)</option>
+            </select>
+            <span class="form-hint">Obrigatório para enquadramento no PRONAF.</span>
+          </div>
+
+          <div class="form-group">
+            <label for="enqModulos">Área do Estabelecimento (Módulos Fiscais)</label>
+            <input type="number" id="enqModulos" step="0.1" min="0" placeholder="Ex: 3.5" oninput="calcularEnquadramento()" />
+            <span class="form-hint">Regra geral PRONAF: até 4 módulos fiscais.</span>
+          </div>
+
+          <div class="form-group">
+            <label for="enqMaoObra">Mão de obra familiar e residência no local/próximo?</label>
+            <select id="enqMaoObra" onchange="calcularEnquadramento()">
+              <option value="sim">Sim</option>
+              <option value="nao">Não</option>
+            </select>
+            <span class="form-hint">Critério de agricultura familiar (MCR 10-2).</span>
+          </div>
+        </div>
+
+        <details class="config-box">
+          <summary>Ajustar tetos de referência do MCR (opcional)</summary>
+          <div class="enq-grid" style="margin-top: 12px;">
+            <div class="form-group">
+              <label for="cfgTetoPequeno">Teto Pequeno / PRONAF (R$)</label>
+              <input type="number" id="cfgTetoPequeno" value="500000" step="10000" oninput="calcularEnquadramento()" />
             </div>
-            <div class="rounded-2xl p-4 border-2 border-[#c59b38] bg-[#004225] text-white shadow-sm">
-              <p class="text-xs text-[#f3df9e] font-semibold">Total Geral a Pagar</p>
-              <p id="res-total" class="text-xl font-extrabold text-white mt-1">R$ 0,00</p>
+            <div class="form-group">
+              <label for="cfgTetoMedio">Teto Médio / PRONAMP (R$)</label>
+              <input type="number" id="cfgTetoMedio" value="3500000" step="50000" oninput="calcularEnquadramento()" />
+            </div>
+            <div class="form-group">
+              <label for="cfgMinRuralGeral">% Mín. Renda Rural (MCR 1-2 / PRONAMP)</label>
+              <input type="number" id="cfgMinRuralGeral" value="80" min="0" max="100" oninput="calcularEnquadramento()" />
+            </div>
+            <div class="form-group">
+              <label for="cfgMinRuralPronaf">% Mín. Renda Rural/Estab. (PRONAF)</label>
+              <input type="number" id="cfgMinRuralPronaf" value="50" min="0" max="100" oninput="calcularEnquadramento()" />
+            </div>
+          </div>
+        </details>
+
+        <div class="enq-actions">
+          <button class="btn-primary" onclick="calcularEnquadramento()">Calcular Enquadramento</button>
+          <button class="btn-export" onclick="limparEnquadramento()">Limpar Dados</button>
+        </div>
+
+        <div class="enq-results" id="enqResults">
+          <div class="enq-summary-banner">
+            <div>
+              <div class="enq-class-label">Classificação Geral — MCR 1-2</div>
+              <div class="enq-class-title" id="enqPorteTitulo">-</div>
+              <p class="enq-class-desc" id="enqPorteDesc">-</p>
+            </div>
+            <div class="stats">
+              <div class="stat-pill">RBA: <strong id="resRba">R$ 0,00</strong></div>
+              <div class="stat-pill">Renda Total: <strong id="resTotal">R$ 0,00</strong></div>
+              <div class="stat-pill highlight">% Agropecuária: <strong id="resPctRural">0%</strong></div>
             </div>
           </div>
 
-          <div class="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden">
-            <div class="p-4 border-b border-gray-100 flex flex-wrap items-center justify-between gap-2">
-              <h3 class="text-sm font-extrabold text-[#004225]">Cronograma Anual de Parcelas</h3>
-              <div class="flex gap-2">
-                <button onclick="exportarCSV()" class="px-3 py-1.5 rounded-lg text-xs font-bold border border-[#00703c] text-[#00703c] hover:bg-green-50">
-                  Exportar CSV
-                </button>
-                <button onclick="exportarPDF()" class="px-3 py-1.5 rounded-lg text-xs font-bold btn-primary">
-                  Exportar PDF (Paisagem)
-                </button>
-              </div>
-            </div>
-            <div class="overflow-x-auto">
-              <table class="w-full text-left border-collapse text-xs sm:text-sm">
-                <thead>
-                  <tr class="bg-gray-50 text-gray-600 border-b border-gray-200">
-                    <th class="p-3">Ano</th>
-                    <th class="p-3">Fase</th>
-                    <th class="p-3 text-right">Saldo Inicial</th>
-                    <th class="p-3 text-right">Amortização</th>
-                    <th class="p-3 text-right">Juros</th>
-                    <th class="p-3 text-right">Parcela Anual</th>
-                    <th class="p-3 text-right">Saldo Devedor</th>
-                  </tr>
-                </thead>
-                <tbody id="tbody-simulacao" class="divide-y divide-gray-100"></tbody>
-              </table>
-            </div>
-          </div>
+          <div class="programs-grid" id="enqProgramsGrid"></div>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- SELETOR FLUTUANTE DE PORTE -->
-  <div class="fixed bottom-4 left-1/2 -translate-x-1/2 z-40">
-    <div class="bg-[#00351d]/95 backdrop-blur-md border-2 border-[#c59b38] rounded-full p-1.5 shadow-2xl flex items-center gap-1">
-      <span class="hidden sm:inline text-[11px] font-bold text-[#f3df9e] px-3 uppercase tracking-wider">Porte:</span>
-      <button id="porte-PRONAF" onclick="mudarPorte('PRONAF')" class="px-4 py-1.5 rounded-full text-xs transition porte-pill-active">PRONAF</button>
-      <button id="porte-PRONAMP" onclick="mudarPorte('PRONAMP')" class="px-4 py-1.5 rounded-full text-xs text-white/80 hover:text-white transition">PRONAMP</button>
-      <button id="porte-DEMAIS" onclick="mudarPorte('DEMAIS')" class="px-4 py-1.5 rounded-full text-xs text-white/80 hover:text-white transition">DEMAIS</button>
-    </div>
-  </div>
-
-  <!-- MODAL DE DETALHES DO ITEM -->
-  <div id="modal-item" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-2xl w-full overflow-hidden shadow-2xl border-t-4 border-[#c59b38]">
-      <div class="p-5 border-b border-gray-100 flex items-start justify-between gap-4">
-        <div>
-          <span id="modal-codigo" class="text-xs font-bold px-2.5 py-1 rounded-md bg-green-50 text-[#004225] border border-green-200"></span>
-          <h3 id="modal-nome" class="text-lg font-extrabold text-[#004225] mt-2"></h3>
-          <p id="modal-fabricante" class="text-xs text-gray-500 mt-0.5"></p>
-        </div>
-        <button onclick="fecharModal()" class="text-gray-400 hover:text-gray-700 text-2xl leading-none">×</button>
-      </div>
-      <div class="p-5 grid grid-cols-1 sm:grid-cols-12 gap-5">
-        <div id="modal-imagem-box" class="sm:col-span-5 bg-gray-50 rounded-xl border border-gray-200 flex items-center justify-center h-48 overflow-hidden"></div>
-        <div class="sm:col-span-7 space-y-3 text-sm">
-          <div>
-            <p class="text-xs font-bold text-gray-500 uppercase">Categoria</p>
-            <p id="modal-categoria" class="font-semibold text-gray-800"></p>
-          </div>
-          <div>
-            <p class="text-xs font-bold text-gray-500 uppercase">Enquadramento para <span id="modal-porte"></span></p>
-            <div id="modal-programas" class="flex flex-wrap gap-1.5 mt-1"></div>
-          </div>
-          <div>
-            <p class="text-xs font-bold text-gray-500 uppercase">Descrição / Especificações</p>
-            <p id="modal-descricao" class="text-xs text-gray-600 leading-relaxed max-h-24 overflow-y-auto"></p>
-          </div>
-        </div>
-      </div>
-      <div class="p-4 bg-gray-50 border-t border-gray-100 flex justify-end gap-3">
-        <button onclick="fecharModal()" class="px-4 py-2 rounded-xl text-xs font-bold text-gray-600 hover:bg-gray-200">Fechar</button>
-        <button id="modal-btn-simular" class="btn-gold px-5 py-2 rounded-xl text-xs shadow-sm">Simular Financiamento</button>
-      </div>
-    </div>
-  </div>
+  <div class="toast" id="toast">Código FINAME copiado!</div>
 
   <script>
-    // =========================================================================
-    // 1. PROGRAMAS BNDES — ANO AGRÍCOLA 2026/2027 (TAXAS OFICIAIS)
-    // =========================================================================
-    const PROGRAMAS = [
-      { id: 'pronaf_alimentos', nome: 'PRONAF Mais Alimentos — Alimentos / Armazenagem / Precisão (CI 91/2026)', portes: ['PRONAF'], taxa: 2.0, prazoMax: 10, carenciaMax: 3, desc: 'Taxa de 2,0% a.a. para produção de alimentos, armazenagem e agricultura de precisão.' },
-      { id: 'pronaf_tratores', nome: 'PRONAF Mais Alimentos — Tratores até 80 CV e Implementos (CI 91/2026)', portes: ['PRONAF'], taxa: 5.0, prazoMax: 10, carenciaMax: 3, desc: 'Taxa de 5,0% a.a. para tratores até 80 CV e implementos agrícolas.' },
-      { id: 'pronaf_demais', nome: 'PRONAF Mais Alimentos — Veículos de Carga e Demais (CI 91/2026)', portes: ['PRONAF'], taxa: 7.5, prazoMax: 10, carenciaMax: 3, desc: 'Taxa de 7,5% a.a. para veículos de carga e demais investimentos.' },
-      { id: 'pronamp_inv', nome: 'PRONAMP Investimento (CI 93/2026)', portes: ['PRONAMP'], taxa: 9.0, prazoMax: 8, carenciaMax: 3, desc: 'Taxa de 9,0% a.a. para médios produtores rurais.' },
-      { id: 'moderfrota_pronamp', nome: 'MODERFROTA — PRONAMP', portes: ['PRONAMP'], taxa: 11.5, prazoMax: 7, carenciaMax: 1, desc: 'Taxa de 11,5% a.a. para aquisição de máquinas e equipamentos.' },
-      { id: 'moderfrota_demais', nome: 'MODERFROTA — Demais Produtores', portes: ['DEMAIS'], taxa: 12.5, prazoMax: 7, carenciaMax: 1, desc: 'Taxa de 12,5% a.a. para máquinas e equipamentos (Demais produtores).' },
-      { id: 'pca_graos', nome: 'PCA — Armazenagem de Grãos até 12.000 t', portes: ['PRONAF', 'PRONAMP', 'DEMAIS'], taxa: 8.0, prazoMax: 12, carenciaMax: 3, desc: 'Taxa de 8,0% a.a. para construção/ampliação de armazéns de grãos até 12.000 t.' },
-      { id: 'pca_demais', nome: 'PCA — Demais Armazéns e Câmaras Frias', portes: ['PRONAF', 'PRONAMP', 'DEMAIS'], taxa: 9.5, prazoMax: 12, carenciaMax: 3, desc: 'Taxa de 9,5% a.a. para demais armazéns e câmaras frias.' },
-      { id: 'proirriga', nome: 'PROIRRIGA — Irrigação e Cultivo Protegido', portes: ['PRONAF', 'PRONAMP', 'DEMAIS'], taxa: 11.5, prazoMax: 10, carenciaMax: 3, desc: 'Taxa de 11,5% a.a. para sistemas de irrigação e cultivo protegido.' },
-      { id: 'inovagro', nome: 'INOVAGRO — Inovação e Agricultura de Precisão', portes: ['PRONAF', 'PRONAMP', 'DEMAIS'], taxa: 11.5, prazoMax: 10, carenciaMax: 3, desc: 'Taxa de 11,5% a.a. para incorporação de inovações tecnológicas.' },
-      { id: 'renovagro_amb', nome: 'RENOVAGRO — Ambiental / Recuperação de Pastagens', portes: ['PRONAF', 'PRONAMP', 'DEMAIS'], taxa: 8.5, prazoMax: 12, carenciaMax: 5, desc: 'Taxa de 8,5% a.a. para recuperação de pastagens e adequação ambiental.' },
-      { id: 'renovagro_ener', nome: 'RENOVAGRO — Energia Renovável e Demais', portes: ['PRONAF', 'PRONAMP', 'DEMAIS'], taxa: 9.5, prazoMax: 10, carenciaMax: 3, desc: 'Taxa de 9,5% a.a. para sistemas de energia renovável na propriedade.' }
+    let todosItens = [];
+    let itensFiltradosAtuais = [];
+    let modoVisualizacao = 'cards';
+    let grupoAtivo = '';
+    let ultimoParecerTexto = '';
+
+    const GRUPOS_PRODUTOS = [
+      { nome: 'Tratores', termo: 'Trator', tag: 'Tração' },
+      { nome: 'Colheitadeiras', termo: 'Colheitadeira', tag: 'Colheita' },
+      { nome: 'Pulverizadores', termo: 'Pulverizador', tag: 'Defensivos' },
+      { nome: 'Plantadeiras', termo: 'Plantadeira', tag: 'Plantio' },
+      { nome: 'Semeadoras', termo: 'Semeadora', tag: 'Plantio' },
+      { nome: 'Distribuidores / Adubadoras', termo: 'Distribuidor', tag: 'Solo' },
+      { nome: 'Grades e Arados', termo: 'Grade', tag: 'Preparo' },
+      { nome: 'Irrigação e Pivôs', termo: 'Irrigação', tag: 'Hídrico' },
+      { nome: 'Silos e Armazenagem', termo: 'Silo', tag: 'PCA' },
+      { nome: 'Secadores de Grãos', termo: 'Secador', tag: 'Pós-colheita' },
+      { nome: 'Carretas Agrícolas', termo: 'Carreta Agrícola', tag: 'Transporte' },
+      { nome: 'Pecuária e Ordenha', termo: 'Ordenhadeira', tag: 'Leite' },
+      { nome: 'Energia Solar / Fotovoltaica', termo: 'Fotovoltaico', tag: 'Energia' },
+      { nome: 'Geradores', termo: 'Gerador', tag: 'Energia' },
+      { nome: 'Drones Agrícolas', termo: 'Drone', tag: 'Precisão' }
     ];
 
-    // =========================================================================
-    // 2. ESTADO GLOBAL
-    // =========================================================================
-    let estado = {
-      porte: 'PRONAF',
-      modoVisualizacao: 'cards',
-      itensBrutos: [],
-      itensFiltrados: [],
-      ultimaSimulacao: null
-    };
+    const ICONE_SEM_FOTO = `
+      <div class="no-img">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+          <circle cx="8.5" cy="8.5" r="1.5"></circle>
+          <polyline points="21 15 16 10 5 21"></polyline>
+        </svg>
+        <span>Sem imagem</span>
+      </div>
+    `;
 
-    // =========================================================================
-    // 3. INICIALIZAÇÃO AUTOMÁTICA COM API REAL (SEM MODO DEMO)
-    // =========================================================================
-    window.onload = function () {
-      popularSelectProgramas();
-      calcularSimulacao();
-      executarBusca(); // Já carrega da API real /api/buscar ao abrir o site
-    };
+    // Inicializa menu lateral de grupos
+    (function initGrupos() {
+      const container = document.getElementById('groupsList');
+      container.innerHTML = GRUPOS_PRODUTOS.map(g => `
+        <button class="group-item" data-termo="${g.termo}" onclick="selecionarGrupo('${g.termo.replace(/'/g, "\\'")}')">
+          <span>${g.nome}</span>
+          <span class="group-tag">${g.tag}</span>
+        </button>
+      `).join('');
+    })();
 
-    function alternarAba(aba) {
-      document.getElementById('secao-catalogo').classList.toggle('hidden', aba !== 'catalogo');
-      document.getElementById('secao-simulador').classList.toggle('hidden', aba !== 'simulador');
-      document.getElementById('tab-catalogo').className = aba === 'catalogo' ? 'py-4 px-2 text-sm sm:text-base tab-active' : 'py-4 px-2 text-sm sm:text-base text-gray-500 hover:text-[#004225]';
-      document.getElementById('tab-simulador').className = aba === 'simulador' ? 'py-4 px-2 text-sm sm:text-base tab-active' : 'py-4 px-2 text-sm sm:text-base text-gray-500 hover:text-[#004225]';
-    }
-
-    function mudarPorte(novoPorte) {
-      estado.porte = novoPorte;
-      ['PRONAF', 'PRONAMP', 'DEMAIS'].forEach(p => {
-        const btn = document.getElementById('porte-' + p);
-        btn.className = p === novoPorte
-          ? 'px-4 py-1.5 rounded-full text-xs transition porte-pill-active'
-          : 'px-4 py-1.5 rounded-full text-xs text-white/80 hover:text-white transition';
-      });
-      document.getElementById('header-porte-label').textContent = novoPorte;
-      document.getElementById('th-porte').textContent = novoPorte;
-      popularSelectProgramas();
-      renderizarCatalogo();
-    }
-
-    // =========================================================================
-    // 4. BUSCA NA API REAL (/api/buscar)
-    // =========================================================================
-    async function executarBusca() {
-      const termo = (document.getElementById('input-busca').value || '').trim() || 'Trator';
-      const elLoading = document.getElementById('estado-loading');
-      const elErro = document.getElementById('estado-erro');
-      const elVazio = document.getElementById('estado-vazio');
-      const elCards = document.getElementById('container-cards');
-      const elTabela = document.getElementById('container-tabela');
-      const badge = document.getElementById('badge-api-status');
-
-      elLoading.classList.remove('hidden');
-      elErro.classList.add('hidden');
-      elVazio.classList.add('hidden');
-      elCards.innerHTML = '';
-      elTabela.classList.add('hidden');
-
-      try {
-        const url = `/api/buscar?q=${encodeURIComponent(termo)}&quantidade=24`;
-        const resp = await fetch(url, { headers: { 'Accept': 'application/json' } });
-
-        if (!resp.ok) {
-          throw new Error(`HTTP ${resp.status} — A rota /api/buscar retornou erro.`);
-        }
-
-        const data = await resp.json();
-        const lista = Array.isArray(data) ? data : (data.items || data.itens || data.resultado || []);
-        const fonte = data.fonte || 'bndes-cfi-api';
-
-        estado.itensBrutos = lista.map(normalizarItem);
-        popularFiltrosCatalogo();
-        aplicarFiltrosLocais();
-
-        badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400"></span> API Online (${fonte})`;
-        document.getElementById('subinfo-fonte').textContent = `Fonte: ${fonte}`;
-      } catch (err) {
-        console.error('Erro ao consultar /api/buscar:', err);
-        estado.itensBrutos = [];
-        estado.itensFiltrados = [];
-        elErro.classList.remove('hidden');
-        document.getElementById('mensagem-erro-detalhe').textContent = err.message || 'Falha de comunicação com /api/buscar.';
-        document.getElementById('contador-resultados').textContent = 'Erro na consulta';
-        badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-red-400"></span> API Indisponível`;
-      } finally {
-        elLoading.classList.add('hidden');
+    // Fecha o menu lateral ao clicar fora
+    document.addEventListener('click', (e) => {
+      const menu = document.getElementById('leftFloatingMenu');
+      const dropdown = document.getElementById('groupsDropdown');
+      if (menu && !menu.contains(e.target)) {
+        dropdown.classList.remove('open');
       }
+    });
+
+    document.getElementById('keyword').addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') buscarTudo();
+    });
+
+    function toggleGruposMenu() {
+      document.getElementById('groupsDropdown').classList.toggle('open');
+    }
+
+    function selecionarGrupo(termo) {
+      grupoAtivo = termo;
+      document.querySelectorAll('.group-item').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.termo === termo);
+      });
+      document.getElementById('groupsDropdown').classList.remove('open');
+      mudarAba('catalogo');
+      document.getElementById('keyword').value = termo;
+      buscarTudo();
+    }
+
+    function mudarAba(aba) {
+      const isCatalogo = aba === 'catalogo';
+      document.getElementById('tabBtnCatalogo').classList.toggle('active', isCatalogo);
+      document.getElementById('tabBtnEnquadramento').classList.toggle('active', !isCatalogo);
+      document.getElementById('panelCatalogo').classList.toggle('active', isCatalogo);
+      document.getElementById('panelEnquadramento').classList.toggle('active', !isCatalogo);
+    }
+
+    function getFotoUrl(item) {
+      if (!item.possuiImagem || !item.codigoFiname) return null;
+      return `https://gateway.apis.bndes.gov.br/catalogoCFI/web/itemfinanciavel/${item.codigoFiname}/foto`;
+    }
+
+    function formatarCNPJ(cnpj) {
+      if (!cnpj) return '-';
+      const d = String(cnpj).replace(/\D/g, '');
+      if (d.length !== 14) return cnpj;
+      return d.replace(/^(\d{2})(\d{3})(\d{3})(\d{4})(\d{2})$/, '$1.$2.$3/$4-$5');
+    }
+
+    function normalizarTexto(str) {
+      return String(str || '')
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .toLowerCase()
+        .trim();
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&')
+        .replace(/</g, '<')
+        .replace(/>/g, '>')
+        .replace(/"/g, '"')
+        .replace(/'/g, ''');
     }
 
     function normalizarItem(raw) {
-      const codigo = raw.codigo || raw.codigoFiname || raw.codigoProduto || raw.id || 'N/D';
-      const nome = raw.nome || raw.descricao || raw.modelo || raw.titulo || 'Equipamento BNDES CFI';
-      const fabricante = raw.fabricante || raw.nomeFabricante || raw.empresa || 'Fabricante credenciado';
-      const categoria = raw.categoria || raw.grupo || raw.tipo || detectarCategoria(nome);
-      const descricao = raw.descricaoDetalhada || raw.especificacao || raw.descricao || nome;
-      const foto = raw.foto || raw.imagem || (codigo !== 'N/D' ? `https://gateway.apis.bndes.gov.br/catalogoCFI/web/itemfinanciavel/${codigo}/foto` : '');
-      return { codigo, nome, fabricante, categoria, descricao, foto };
+      const codigoFiname = raw.codigoFiname || raw.codigo || raw.id || '';
+      const nome = raw.nome || raw.descricao || raw.produto || '-';
+      const modelo = raw.modelo || raw.descricaoModelo || '-';
+      const fabricante = raw.fabricante?.nome || raw.nomeFabricante || raw.fabricante || '-';
+      const cnpj = raw.fabricante?.cnpj || raw.cnpjFabricante || raw.cnpj || '';
+      const ncm = raw.ncm || raw.codigoNcm || '-';
+      const situacaoRaw = raw.situacao || raw.status || '';
+      const financiavel = typeof raw.financiavel === 'boolean'
+        ? raw.financiavel
+        : typeof raw.habilitado === 'boolean'
+          ? raw.habilitado
+          : /habilitad|financi|ativ/i.test(String(situacaoRaw));
+
+      const situacaoTexto = situacaoRaw
+        ? String(situacaoRaw)
+        : (financiavel ? 'Financiável' : 'Não Financiável');
+
+      const possuiImagem = Boolean(raw.possuiImagem ?? raw.temImagem ?? raw.imagem ?? codigoFiname);
+
+      return {
+        codigoFiname: String(codigoFiname),
+        nome: String(nome),
+        modelo: String(modelo),
+        fabricante: String(fabricante),
+        cnpj: String(cnpj),
+        ncm: String(ncm),
+        financiavel,
+        situacaoTexto,
+        possuiImagem
+      };
     }
 
-    function detectarCategoria(texto) {
-      const t = (texto || '').toLowerCase();
-      if (t.includes('trator')) return 'Tratores';
-      if (t.includes('colheit')) return 'Colheitadeiras';
-      if (t.includes('pulveriz') || t.includes('autoprop')) return 'Autopropelidos';
-      if (t.includes('pivô') || t.includes('pivo') || t.includes('irrig')) return 'Irrigação';
-      if (t.includes('silo') || t.includes('secador') || t.includes('armaz')) return 'Armazenagem';
-      if (t.includes('gps') || t.includes('piloto') || t.includes('drone') || t.includes('precis')) return 'Agricultura de Precisão';
-      if (t.includes('ordenh') || t.includes('resfriador') || t.includes('leite')) return 'Pecuária Leiteira';
-      if (t.includes('solar') || t.includes('fotovolt') || t.includes('biog')) return 'Energia Renovável';
-      if (t.includes('caminh') || t.includes('reboque') || t.includes('carreta')) return 'Veículos de Carga';
-      if (t.includes('café') || t.includes('cafe')) return 'Café';
-      return 'Máquinas e Implementos';
+    function setStatus(msg, isError = false) {
+      const el = document.getElementById('status');
+      el.textContent = msg;
+      el.classList.toggle('error', isError);
     }
 
-    function popularFiltrosCatalogo() {
-      const cats = [...new Set(estado.itensBrutos.map(i => i.categoria).filter(Boolean))].sort();
-      const fabs = [...new Set(estado.itensBrutos.map(i => i.fabricante).filter(Boolean))].sort();
+    async function consultarPaginaCFI(termo, pagina, tamanhoPagina) {
+      const base = 'https://gateway.apis.bndes.gov.br/catalogoCFI/web/itemfinanciavel';
+      const somenteNumeros = /^\d{5,}$/.test(termo.trim());
 
-      const selCat = document.getElementById('filtro-categoria');
-      const selFab = document.getElementById('filtro-fabricante');
-      selCat.innerHTML = '<option value="">Todas</option>' + cats.map(c => `<option value="${c}">${c}</option>`).join('');
-      selFab.innerHTML = '<option value="">Todos</option>' + fabs.map(f => `<option value="${f}">${f}</option>`).join('');
-    }
-
-    function aplicarFiltrosLocais() {
-      const cat = document.getElementById('filtro-categoria').value;
-      const fab = document.getElementById('filtro-fabricante').value;
-      estado.itensFiltrados = estado.itensBrutos.filter(item => {
-        const okCat = !cat || item.categoria === cat;
-        const okFab = !fab || item.fabricante === fab;
-        return okCat && okFab;
-      });
-      renderizarCatalogo();
-    }
-
-    function mudarModoVisualizacao(modo) {
-      estado.modoVisualizacao = modo;
-      document.getElementById('btn-view-cards').className = modo === 'cards' ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-[#004225] text-white' : 'px-3 py-1.5 rounded-lg text-xs font-bold bg-gray-100 text-gray-700';
-      document.getElementById('btn-view-tabela').className = modo === 'tabela' ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-[#004225] text-white' : 'px-3 py-1.5 rounded-lg text-xs font-bold bg-gray-100 text-gray-700';
-      renderizarCatalogo();
-    }
-
-    // =========================================================================
-    // 5. ENQUADRAMENTO AUTOMÁTICO POR PORTE E CATEGORIA
-    // =========================================================================
-    function classificarEnquadramento(item, porte) {
-      const txt = `${item.nome} ${item.categoria} ${item.descricao}`.toLowerCase();
-      const elegiveis = [];
-
-      if (porte === 'PRONAF') {
-        if (txt.includes('silo') || txt.includes('armaz') || txt.includes('gps') || txt.includes('precis')) {
-          elegiveis.push(PROGRAMAS.find(p => p.id === 'pronaf_alimentos'));
-        } else if (txt.includes('caminh') || txt.includes('carga')) {
-          elegiveis.push(PROGRAMAS.find(p => p.id === 'pronaf_demais'));
-        } else {
-          elegiveis.push(PROGRAMAS.find(p => p.id === 'pronaf_tratores'));
+      // Se o usuário digitou um código FINAME exato, consulta direto o item primeiro
+      if (somenteNumeros && pagina === 0) {
+        try {
+          const respDireta = await fetch(`${base}/${encodeURIComponent(termo.trim())}`, {
+            headers: { 'Accept': 'application/json' }
+          });
+          if (respDireta.ok) {
+            const dado = await respDireta.json();
+            if (dado && (dado.codigoFiname || dado.codigo || dado.id)) {
+              return { itens: [dado], totalPaginas: 1, totalElementos: 1 };
+            }
+          }
+        } catch (_) {
+          // Segue para a busca paginada padrão
         }
-      } else if (porte === 'PRONAMP') {
-        elegiveis.push(PROGRAMAS.find(p => p.id === 'pronamp_inv'));
-        elegiveis.push(PROGRAMAS.find(p => p.id === 'moderfrota_pronamp'));
-      } else {
-        elegiveis.push(PROGRAMAS.find(p => p.id === 'moderfrota_demais'));
       }
 
-      if (txt.includes('silo') || txt.includes('armaz') || txt.includes('secador')) {
-        elegiveis.push(PROGRAMAS.find(p => p.id === 'pca_graos'));
-        elegiveis.push(PROGRAMAS.find(p => p.id === 'pca_demais'));
-      }
-      if (txt.includes('irrig') || txt.includes('pivô') || txt.includes('pivo')) {
-        elegiveis.push(PROGRAMAS.find(p => p.id === 'proirriga'));
-      }
-      if (txt.includes('gps') || txt.includes('drone') || txt.includes('precis') || txt.includes('autom')) {
-        elegiveis.push(PROGRAMAS.find(p => p.id === 'inovagro'));
-      }
-      if (txt.includes('solar') || txt.includes('fotovolt') || txt.includes('biog')) {
-        elegiveis.push(PROGRAMAS.find(p => p.id === 'renovagro_ener'));
-      }
+      const urlsTentativa = [
+        `${base}?palavraChave=${encodeURIComponent(termo)}&pagina=${pagina}&tamanhoPagina=${tamanhoPagina}`,
+        `${base}/buscar?palavraChave=${encodeURIComponent(termo)}&page=${pagina}&size=${tamanhoPagina}`,
+        `${base}?nome=${encodeURIComponent(termo)}&page=${pagina}&size=${tamanhoPagina}`
+      ];
 
-      return elegiveis.filter(Boolean);
-    }
+      let ultimoErro = null;
+      for (const url of urlsTentativa) {
+        try {
+          const resp = await fetch(url, { headers: { 'Accept': 'application/json' } });
+          if (!resp.ok) {
+            ultimoErro = new Error(`HTTP ${resp.status}`);
+            continue;
+          }
+          const data = await resp.json();
 
-    // =========================================================================
-    // 6. FALLBACK VETORIAL (SVG) POR CATEGORIA
-    // =========================================================================
-    function gerarSvgCategoria(categoria) {
-      const label = (categoria || 'Equipamento').toUpperCase();
-      return `
-        <svg viewBox="0 0 320 180" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#00351d"/>
-              <stop offset="100%" stop-color="#006837"/>
-            </linearGradient>
-          </defs>
-          <rect width="320" height="180" fill="url(#bgGrad)"/>
-          <circle cx="275" cy="35" r="55" fill="#e8c76b" fill-opacity="0.12"/>
-          <rect x="0" y="172" width="320" height="8" fill="#c59b38"/>
-          <g transform="translate(130,42)" stroke="#f3df9e" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="8" y="20" width="44" height="24" rx="4"/>
-            <circle cx="18" cy="50" r="10"/>
-            <circle cx="46" cy="48" r="12"/>
-            <path d="M22 20V8h18l6 12"/>
-          </g>
-          <text x="160" y="135" text-anchor="middle" fill="#f3df9e" font-family="sans-serif" font-size="11" font-weight="700" letter-spacing="1.5">${label}</text>
-          <text x="160" y="154" text-anchor="middle" fill="#e8c76b" fill-opacity="0.7" font-family="sans-serif" font-size="9">CAPITAL FARM INSIGHTS • BNDES CFI</text>
-        </svg>
-      `;
-    }
+          if (Array.isArray(data)) {
+            return { itens: data, totalPaginas: 1, totalElementos: data.length };
+          }
 
-    // =========================================================================
-    // 7. RENDERIZAÇÃO DE CARDS E TABELA
-    // =========================================================================
-    function renderizarCatalogo() {
-      const elCards = document.getElementById('container-cards');
-      const elTabela = document.getElementById('container-tabela');
-      const elVazio = document.getElementById('estado-vazio');
-      const elContador = document.getElementById('contador-resultados');
+          const lista = data.conteudo || data.content || data.itens || data.items || data.resultados || [];
+          const totalPaginas = data.totalPaginas ?? data.totalPages ?? (lista.length < tamanhoPagina ? pagina + 1 : pagina + 2);
+          const totalElementos = data.totalElementos ?? data.totalElements ?? data.total ?? lista.length;
 
-      const itens = estado.itensFiltrados;
-      elContador.textContent = `${itens.length} ${itens.length === 1 ? 'item encontrado' : 'itens encontrados'}`;
-
-      if (!itens.length) {
-        elCards.innerHTML = '';
-        elTabela.classList.add('hidden');
-        if (document.getElementById('estado-erro').classList.contains('hidden')) {
-          elVazio.classList.remove('hidden');
+          return { itens: lista, totalPaginas, totalElementos };
+        } catch (err) {
+          ultimoErro = err;
         }
+      }
+
+      throw ultimoErro || new Error('Não foi possível conectar à API do BNDES CFI.');
+    }
+
+    async function buscarTudo() {
+      const termo = document.getElementById('keyword').value.trim();
+      if (!termo) {
+        setStatus('Digite um produto, palavra-chave ou código FINAME para pesquisar.', true);
         return;
       }
 
-      elVazio.classList.add('hidden');
+      const btnBuscar = document.getElementById('btnBuscar');
+      const btnExportar = document.getElementById('btnExportar');
+      const progressTrack = document.getElementById('progressTrack');
+      const progressFill = document.getElementById('progressFill');
 
-      if (estado.modoVisualizacao === 'cards') {
-        elTabela.classList.add('hidden');
-        elCards.classList.remove('hidden');
-        elCards.innerHTML = itens.map((item, idx) => {
-          const progs = classificarEnquadramento(item, estado.porte);
-          const principal = progs[0];
-          const svgFallback = encodeURIComponent(gerarSvgCategoria(item.categoria));
-          return `
-            <article class="bg-white rounded-2xl border border-gray-200 overflow-hidden shadow-sm card-hover flex flex-col">
-              <div class="relative h-44 bg-[#00351d] overflow-hidden">
-                <img
-                  src="${item.foto}"
-                  alt="${item.nome}"
-                  referrerpolicy="no-referrer"
-                  onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,${svgFallback}';"
-                  class="w-full h-full object-cover"
-                />
-                <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[10px] font-extrabold bg-[#004225]/90 text-[#f3df9e] border border-[#c59b38]">
-                  FINANCIÁVEL
-                </span>
-                <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full text-[10px] font-bold bg-white/95 text-[#004225]">
-                  ${item.categoria}
-                </span>
-              </div>
-              <div class="p-4 flex-1 flex flex-col justify-between space-y-3">
-                <div>
-                  <p class="text-[11px] font-bold text-[#9e7823]">Cód. CFI: ${item.codigo}</p>
-                  <h3 class="text-sm font-extrabold text-[#004225] line-clamp-2 mt-0.5">${item.nome}</h3>
-                  <p class="text-xs text-gray-500 mt-1">${item.fabricante}</p>
-                </div>
-                <div class="pt-3 border-t border-gray-100 space-y-2">
-                  <div class="flex items-center justify-between text-xs">
-                    <span class="text-gray-500">Linha sugerida (${estado.porte}):</span>
-                    <span class="font-extrabold text-[#00703c]">${principal ? principal.taxa.toFixed(1).replace('.', ',') + '% a.a.' : 'Consultar'}</span>
-                  </div>
-                  <div class="grid grid-cols-2 gap-2">
-                    <button onclick="abrirModalItem(${idx})" class="py-2 px-3 rounded-xl text-xs font-bold border border-gray-300 text-gray-700 hover:bg-gray-50">
-                      Detalhes
-                    </button>
-                    <button onclick="irParaSimulador(${idx})" class="py-2 px-3 rounded-xl text-xs font-bold btn-primary">
-                      Simular
-                    </button>
-                  </div>
-                </div>
-              </div>
-            </article>
-          `;
-        }).join('');
-      } else {
-        elCards.classList.add('hidden');
-        elTabela.classList.remove('hidden');
-        document.getElementById('tbody-catalogo').innerHTML = itens.map((item, idx) => {
-          const progs = classificarEnquadramento(item, estado.porte);
-          const principal = progs[0];
-          return `
-            <tr class="hover:bg-green-50/40">
-              <td class="p-3.5 font-mono text-xs font-bold text-[#9e7823]">${item.codigo}</td>
-              <td class="p-3.5 font-bold text-[#004225]">${item.nome}</td>
-              <td class="p-3.5 text-gray-600">${item.fabricante}</td>
-              <td class="p-3.5"><span class="px-2 py-1 rounded-md bg-gray-100 text-xs font-semibold">${item.categoria}</span></td>
-              <td class="p-3.5 text-xs font-bold text-[#00703c]">${principal ? `${principal.nome.split('—')[0].trim()} (${principal.taxa.toFixed(1).replace('.', ',')}% a.a.)` : '-'}</td>
-              <td class="p-3.5 text-right space-x-2 whitespace-nowrap">
-                <button onclick="abrirModalItem(${idx})" class="text-xs font-bold text-gray-600 hover:text-[#004225]">Ver</button>
-                <button onclick="irParaSimulador(${idx})" class="px-3 py-1.5 rounded-lg text-xs font-bold btn-primary">Simular</button>
-              </td>
-            </tr>
-          `;
-        }).join('');
-      }
-    }
+      btnBuscar.disabled = true;
+      btnExportar.disabled = true;
+      progressTrack.style.display = 'block';
+      progressFill.style.width = '8%';
+      setStatus(`Consultando "${termo}" no Catálogo BNDES CFI...`);
 
-    // =========================================================================
-    // 8. MODAL DE DETALHES
-    // =========================================================================
-    function abrirModalItem(idx) {
-      const item = estado.itensFiltrados[idx];
-      if (!item) return;
-      const progs = classificarEnquadramento(item, estado.porte);
-      const svgFallback = encodeURIComponent(gerarSvgCategoria(item.categoria));
+      todosItens = [];
+      const tamanhoPagina = 100;
+      const limitePaginas = 25;
 
-      document.getElementById('modal-codigo').textContent = `Cód. CFI: ${item.codigo}`;
-      document.getElementById('modal-nome').textContent = item.nome;
-      document.getElementById('modal-fabricante').textContent = item.fabricante;
-      document.getElementById('modal-categoria').textContent = item.categoria;
-      document.getElementById('modal-porte').textContent = estado.porte;
-      document.getElementById('modal-descricao').textContent = item.descricao;
-      document.getElementById('modal-imagem-box').innerHTML = `
-        <img src="${item.foto}" alt="${item.nome}" referrerpolicy="no-referrer"
-          onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,${svgFallback}';"
-          class="w-full h-full object-cover" />
-      `;
-      document.getElementById('modal-programas').innerHTML = progs.map(p =>
-        `<span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-green-50 text-[#004225] border border-green-200">${p.nome.split('(')[0].trim()} — ${p.taxa.toFixed(1).replace('.', ',')}% a.a.</span>`
-      ).join('');
+      try {
+        let pagina = 0;
+        let totalPaginas = 1;
 
-      document.getElementById('modal-btn-simular').onclick = () => {
-        fecharModal();
-        irParaSimulador(idx);
-      };
-      document.getElementById('modal-item').classList.remove('hidden');
-    }
+        while (pagina < totalPaginas && pagina < limitePaginas) {
+          const res = await consultarPaginaCFI(termo, pagina, tamanhoPagina);
+          if (!res.itens || res.itens.length === 0) break;
 
-    function fecharModal() {
-      document.getElementById('modal-item').classList.add('hidden');
-    }
+          todosItens.push(...res.itens.map(normalizarItem));
+          totalPaginas = Math.min(res.totalPaginas || 1, limitePaginas);
 
-    function irParaSimulador(idx) {
-      const item = estado.itensFiltrados[idx];
-      if (!item) return;
-      const progs = classificarEnquadramento(item, estado.porte);
-      document.getElementById('sim-bem').value = `${item.nome} (Cód. ${item.codigo})`;
-      if (progs[0]) {
-        document.getElementById('sim-programa').value = progs[0].id;
-        aoSelecionarPrograma();
-      }
-      alternarAba('simulador');
-      calcularSimulacao();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
+          const pct = Math.min(100, Math.round(((pagina + 1) / totalPaginas) * 100));
+          progressFill.style.width = `${pct}%`;
+          setStatus(`Carregando resultados de "${termo}"... ${todosItens.length} itens encontrados (página ${pagina + 1}/${totalPaginas}).`);
 
-    // =========================================================================
-    // 9. SIMULADOR + EXPORTAÇÃO PDF (PAISAGEM) E CSV
-    // =========================================================================
-    function popularSelectProgramas() {
-      const sel = document.getElementById('sim-programa');
-      const disponiveis = PROGRAMAS.filter(p => p.portes.includes(estado.porte));
-      sel.innerHTML = disponiveis.map(p =>
-        `<option value="${p.id}">${p.nome} — ${p.taxa.toFixed(1).replace('.', ',')}% a.a.</option>`
-      ).join('');
-      aoSelecionarPrograma();
-    }
-
-    function aoSelecionarPrograma() {
-      const id = document.getElementById('sim-programa').value;
-      const prog = PROGRAMAS.find(p => p.id === id);
-      if (!prog) return;
-      document.getElementById('sim-taxa').value = prog.taxa;
-      document.getElementById('sim-prazo').max = prog.prazoMax;
-      document.getElementById('sim-carencia').max = prog.carenciaMax;
-      document.getElementById('sim-programa-info').textContent = `${prog.desc} (Prazo máx.: ${prog.prazoMax} anos | Carência máx.: ${prog.carenciaMax} anos)`;
-    }
-
-    function fmtBRL(v) {
-      return v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
-    }
-
-    function calcularSimulacao() {
-      const valorBem = parseFloat(document.getElementById('sim-valor').value) || 0;
-      const percEntrada = parseFloat(document.getElementById('sim-entrada').value) || 0;
-      const taxaAnual = (parseFloat(document.getElementById('sim-taxa').value) || 0) / 100;
-      const prazoTotal = parseInt(document.getElementById('sim-prazo').value, 10) || 1;
-      const carencia = Math.min(parseInt(document.getElementById('sim-carencia').value, 10) || 0, prazoTotal - 1);
-      const sistema = document.getElementById('sim-sistema').value;
-
-      const financiado = valorBem * (1 - percEntrada / 100);
-      const anosAmort = prazoTotal - carencia;
-      let saldo = financiado;
-      let totalJuros = 0;
-      let totalPago = 0;
-      const linhas = [];
-
-      const pmtPrice = taxaAnual > 0
-        ? financiado * (taxaAnual * Math.pow(1 + taxaAnual, anosAmort)) / (Math.pow(1 + taxaAnual, anosAmort) - 1)
-        : financiado / anosAmort;
-
-      for (let ano = 1; ano <= prazoTotal; ano++) {
-        const saldoInicial = saldo;
-        const juros = saldoInicial * taxaAnual;
-        let amort = 0;
-        let parcela = 0;
-        const fase = ano <= carencia ? 'Carência' : 'Amortização';
-
-        if (ano <= carencia) {
-          amort = 0;
-          parcela = juros;
-        } else if (sistema === 'SAC') {
-          amort = financiado / anosAmort;
-          parcela = amort + juros;
-        } else {
-          parcela = pmtPrice;
-          amort = parcela - juros;
+          if (res.itens.length < tamanhoPagina) break;
+          pagina++;
         }
 
-        saldo = Math.max(0, saldoInicial - amort);
-        totalJuros += juros;
-        totalPago += parcela;
+        // Remove duplicados por código FINAME
+        const mapaUnicos = new Map();
+        todosItens.forEach((item, idx) => {
+          const chave = item.codigoFiname || `sem-cod-${idx}`;
+          if (!mapaUnicos.has(chave)) mapaUnicos.set(chave, item);
+        });
+        todosItens = Array.from(mapaUnicos.values());
 
-        linhas.push({ ano, fase, saldoInicial, amort, juros, parcela, saldoFinal: saldo });
+        if (todosItens.length === 0) {
+          setStatus(`Nenhum produto encontrado para "${termo}". Tente um termo mais genérico (ex: Trator, Colheitadeira, Pulverizador).`);
+          document.getElementById('controlsBar').style.display = 'none';
+          document.getElementById('cardsGrid').innerHTML = `<div class="empty-state">Nenhum item retornado para "<strong>${escapeHtml(termo)}</strong>".</div>`;
+          document.getElementById('tabelaCorpo').innerHTML = '';
+        } else {
+          setStatus(`Consulta concluída: ${todosItens.length} itens carregados para "${termo}".`);
+          document.getElementById('controlsBar').style.display = 'flex';
+          btnExportar.disabled = false;
+          renderizar();
+        }
+      } catch (err) {
+        const avisoCors = window.location.protocol === 'file:'
+          ? ' Dica: abrir o HTML direto do computador (file://) pode sofrer bloqueio de CORS pelo navegador; execute via servidor local (ex: Live Server no VS Code) ou proxy.'
+          : ' Verifique se o gateway do BNDES está acessível na sua rede ou se há bloqueio de CORS.';
+        setStatus(`Falha ao consultar a base do BNDES (${err.message}).${avisoCors}`, true);
+      } finally {
+        btnBuscar.disabled = false;
+        setTimeout(() => {
+          progressTrack.style.display = 'none';
+          progressFill.style.width = '0%';
+        }, 600);
+      }
+    }
+
+    function renderizar() {
+      const filtro = normalizarTexto(document.getElementById('filtroLocal').value);
+      const soFinanciaveis = document.getElementById('apenasFinanciaveis').checked;
+
+      const totalFinanciaveis = todosItens.filter(i => i.financiavel).length;
+
+      itensFiltradosAtuais = todosItens.filter(item => {
+        if (soFinanciaveis && !item.financiavel) return false;
+        if (!filtro) return true;
+
+        const textoItem = normalizarTexto(
+          `${item.codigoFiname} ${item.nome} ${item.modelo} ${item.fabricante} ${item.cnpj} ${item.ncm}`
+        );
+        return textoItem.includes(filtro);
+      });
+
+      document.getElementById('statTotal').textContent = todosItens.length;
+      document.getElementById('statFinanciaveis').textContent = totalFinanciaveis;
+      document.getElementById('statExibindo').textContent = itensFiltradosAtuais.length;
+
+      renderizarCards();
+      renderizarTabela();
+    }
+
+    function renderizarCards() {
+      const grid = document.getElementById('cardsGrid');
+      if (itensFiltradosAtuais.length === 0) {
+        grid.innerHTML = '<div class="empty-state">Nenhum produto corresponde aos filtros aplicados.</div>';
+        return;
       }
 
-      document.getElementById('res-financiado').textContent = fmtBRL(financiado);
-      document.getElementById('res-juros').textContent = fmtBRL(totalJuros);
-      document.getElementById('res-total').textContent = fmtBRL(totalPago);
+      grid.innerHTML = itensFiltradosAtuais.map(item => {
+        const fotoUrl = getFotoUrl(item);
+        const badgeClass = item.financiavel ? 'badge-ok' : 'badge-warn';
+        const imgHtml = fotoUrl
+          ? `<img src="${fotoUrl}" alt="${escapeHtml(item.nome)}" loading="lazy" onerror="this.parentElement.innerHTML = ICONE_SEM_FOTO + '<span class=\\'badge ${badgeClass} card-badge-pos\\'>${escapeHtml(item.situacaoTexto)}</span>';" />`
+          : ICONE_SEM_FOTO;
 
-      document.getElementById('tbody-simulacao').innerHTML = linhas.map(l => `
-        <tr class="hover:bg-gray-50">
-          <td class="p-3 font-bold text-[#004225]">Ano ${l.ano}</td>
-          <td class="p-3"><span class="px-2 py-0.5 rounded-full text-[11px] font-semibold ${l.fase === 'Carência' ? 'bg-amber-100 text-amber-800' : 'bg-green-100 text-green-800'}">${l.fase}</span></td>
-          <td class="p-3 text-right">${fmtBRL(l.saldoInicial)}</td>
-          <td class="p-3 text-right">${fmtBRL(l.amort)}</td>
-          <td class="p-3 text-right text-[#9e7823]">${fmtBRL(l.juros)}</td>
-          <td class="p-3 text-right font-extrabold text-[#004225]">${fmtBRL(l.parcela)}</td>
-          <td class="p-3 text-right">${fmtBRL(l.saldoFinal)}</td>
-        </tr>
-      `).join('');
+        return `
+          <article class="product-card">
+            <div class="product-img-box">
+              ${imgHtml}
+              <span class="badge ${badgeClass} card-badge-pos">${escapeHtml(item.situacaoTexto)}</span>
+            </div>
+            <div class="product-body">
+              <h3 class="product-title">${escapeHtml(item.nome)}</h3>
+              <p class="product-fabricante">${escapeHtml(item.fabricante)}</p>
+              <div class="product-meta">
+                <div class="meta-row">
+                  <span>Modelo:</span>
+                  <strong>${escapeHtml(item.modelo)}</strong>
+                </div>
+                <div class="meta-row">
+                  <span>FINAME:</span>
+                  <button class="code-btn" onclick="copiarCodigo('${escapeHtml(item.codigoFiname)}')" title="Copiar código FINAME">
+                    ${escapeHtml(item.codigoFiname || '-')}
+                  </button>
+                </div>
+                <div class="meta-row">
+                  <span>NCM:</span>
+                  <span class="ncm-text">${escapeHtml(item.ncm)}</span>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
 
-      estado.ultimaSimulacao = {
-        bem: document.getElementById('sim-bem').value || 'Equipamento Agrícola',
-        programa: document.getElementById('sim-programa').selectedOptions[0]?.text || '',
-        porte: estado.porte,
-        valorBem, percEntrada, financiado, taxaAnual: taxaAnual * 100, prazoTotal, carencia, sistema, totalJuros, totalPago, linhas
-      };
+    function renderizarTabela() {
+      const tbody = document.getElementById('tabelaCorpo');
+      if (itensFiltradosAtuais.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="8" style="text-align:center; padding: 32px; color: var(--text-muted);">Nenhum produto corresponde aos filtros aplicados.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = itensFiltradosAtuais.map(item => {
+        const fotoUrl = getFotoUrl(item);
+        const badgeClass = item.financiavel ? 'badge-ok' : 'badge-warn';
+        return `
+          <tr>
+            <td>
+              ${fotoUrl
+                ? `<img class="thumb-img" src="${fotoUrl}" alt="" loading="lazy" onerror="this.style.display='none'" />`
+                : '-'}
+            </td>
+            <td>
+              <button class="code-btn" onclick="copiarCodigo('${escapeHtml(item.codigoFiname)}')">
+                ${escapeHtml(item.codigoFiname || '-')}
+              </button>
+            </td>
+            <td class="ncm-text">${escapeHtml(item.ncm)}</td>
+            <td><strong>${escapeHtml(item.nome)}</strong></td>
+            <td>${escapeHtml(item.modelo)}</td>
+            <td>${escapeHtml(item.fabricante)}</td>
+            <td>${escapeHtml(formatarCNPJ(item.cnpj))}</td>
+            <td><span class="badge ${badgeClass}">${escapeHtml(item.situacaoTexto)}</span></td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function mudarVisualizacao(modo) {
+      modoVisualizacao = modo;
+      const isCards = modo === 'cards';
+      document.getElementById('btnViewCards').classList.toggle('active', isCards);
+      document.getElementById('btnViewTabela').classList.toggle('active', !isCards);
+      document.getElementById('cardsGrid').style.display = isCards ? 'grid' : 'none';
+      document.getElementById('tableWrap').style.display = isCards ? 'none' : 'block';
+    }
+
+    function copiarCodigo(codigo) {
+      if (!codigo) return;
+      copiarTexto(codigo, `Código FINAME ${codigo} copiado!`);
+    }
+
+    function copiarTexto(texto, mensagemToast) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(texto).then(() => mostrarToast(mensagemToast));
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = texto;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        mostrarToast(mensagemToast);
+      }
+    }
+
+    function mostrarToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2400);
     }
 
     function exportarCSV() {
-      const s = estado.ultimaSimulacao;
-      if (!s) return;
-      const cabecalho = 'Ano;Fase;Saldo Inicial;Amortizacao;Juros;Parcela Anual;Saldo Devedor\n';
-      const corpo = s.linhas.map(l =>
-        `${l.ano};${l.fase};${l.saldoInicial.toFixed(2)};${l.amort.toFixed(2)};${l.juros.toFixed(2)};${l.parcela.toFixed(2)};${l.saldoFinal.toFixed(2)}`
-      ).join('\n');
-      const blob = new Blob([cabecalho + corpo], { type: 'text/csv;charset=utf-8;' });
+      if (!itensFiltradosAtuais.length) return;
+      const cabecalho = ['Codigo FINAME', 'NCM', 'Produto', 'Modelo', 'Fabricante', 'CNPJ', 'Situacao'];
+      const linhas = itensFiltradosAtuais.map(i => [
+        i.codigoFiname,
+        i.ncm,
+        i.nome,
+        i.modelo,
+        i.fabricante,
+        formatarCNPJ(i.cnpj),
+        i.situacaoTexto
+      ].map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(';'));
+
+      const csv = '\uFEFF' + [cabecalho.join(';'), ...linhas].join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = `capital-farm-insights-simulacao.csv`;
+      a.href = url;
+      a.download = `catalogo-cfi-${(document.getElementById('keyword').value.trim() || 'produtos').replace(/\s+/g, '_')}.csv`;
       a.click();
+      URL.revokeObjectURL(url);
+      mostrarToast('Arquivo CSV exportado com sucesso!');
     }
 
-    function exportarPDF() {
-      const s = estado.ultimaSimulacao;
-      if (!s) return;
-      const { jsPDF } = window.jspdf;
-      const doc = new jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4' });
-      const pageW = doc.internal.pageSize.getWidth();
+    /* ================= ABA ENQUADRAMENTO (MCR) ================= */
+    function parseBRL(valor) {
+      if (!valor) return 0;
+      const limpo = String(valor).replace(/[^\d,.-]/g, '').replace(/\./g, '').replace(',', '.');
+      const num = parseFloat(limpo);
+      return isNaN(num) || num < 0 ? 0 : num;
+    }
 
-      doc.setFillColor(0, 66, 37);
-      doc.rect(0, 0, pageW, 24, 'F');
-      doc.setFillColor(197, 155, 56);
-      doc.rect(0, 24, pageW, 1.5, 'F');
+    function formatBRL(num) {
+      return (num || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    }
 
-      doc.setTextColor(255, 255, 255);
-      doc.setFontSize(16);
-      doc.setFont('helvetica', 'bold');
-      doc.text('CAPITAL FARM INSIGHTS (CFI)', 14, 12);
-      doc.setFontSize(9);
-      doc.setTextColor(243, 223, 158);
-      doc.text('Solução e inovação para a sua terra — Simulação de Crédito Rural (2026/2027)', 14, 18);
+    function calcularEnquadramento() {
+      const rba = parseBRL(document.getElementById('enqRba').value);
+      const rendaNaoRural = parseBRL(document.getElementById('enqRendaNaoRural').value);
+      const tipoPessoa = document.getElementById('enqTipoPessoa').value;
+      const possuiCaf = document.getElementById('enqCaf').value === 'sim';
+      const modulosRaw = document.getElementById('enqModulos').value;
+      const modulos = modulosRaw === '' ? null : parseFloat(modulosRaw);
+      const maoObraFamiliar = document.getElementById('enqMaoObra').value === 'sim';
 
-      doc.setTextColor(30, 40, 34);
-      doc.setFontSize(10);
-      doc.setFont('helvetica', 'normal');
-      doc.text(`Bem: ${s.bem}   |   Porte: ${s.porte}   |   Sistema: ${s.sistema}`, 14, 34);
-      doc.text(`Programa: ${s.programa}`, 14, 40);
-      doc.text(`Valor Financiado: ${fmtBRL(s.financiado)}   |   Total de Juros: ${fmtBRL(s.totalJuros)}   |   Total Geral: ${fmtBRL(s.totalPago)}`, 14, 46);
+      const tetoPequeno = parseFloat(document.getElementById('cfgTetoPequeno').value) || 500000;
+      const tetoMedio = parseFloat(document.getElementById('cfgTetoMedio').value) || 3500000;
+      const minRuralGeral = parseFloat(document.getElementById('cfgMinRuralGeral').value) || 80;
+      const minRuralPronaf = parseFloat(document.getElementById('cfgMinRuralPronaf').value) || 50;
 
-      doc.autoTable({
-        startY: 52,
-        head: [['Ano', 'Fase', 'Saldo Inicial', 'Amortização', 'Juros', 'Parcela Anual', 'Saldo Devedor']],
-        body: s.linhas.map(l => [
-          `Ano ${l.ano}`, l.fase, fmtBRL(l.saldoInicial), fmtBRL(l.amort), fmtBRL(l.juros), fmtBRL(l.parcela), fmtBRL(l.saldoFinal)
-        ]),
-        headStyles: { fillColor: [0, 66, 37], textColor: [243, 223, 158] },
-        styles: { fontSize: 9 }
-      });
+      const rendaTotal = rba + rendaNaoRural;
+      if (rendaTotal <= 0) {
+        document.getElementById('enqResults').style.display = 'none';
+        document.getElementById('btnCopiarParecer').disabled = true;
+        return;
+      }
 
-      doc.save('capital-farm-insights-simulacao.pdf');
+      const pctRural = (rba / rendaTotal) * 100;
+      const pctNaoRural = 100 - pctRural;
+
+      // Classificação Geral MCR 1-2
+      let porte = 'Grande Produtor';
+      let porteDesc = '';
+
+      if (pctRural < minRuralGeral) {
+        porte = 'Grande Produtor';
+        porteDesc = `Renda não agropecuária (${pctNaoRural.toFixed(1)}%) supera o limite de ${(100 - minRuralGeral).toFixed(0)}% previsto no MCR 1-2.`;
+      } else if (rba <= tetoPequeno) {
+        porte = 'Pequeno Produtor';
+        porteDesc = `RBA até ${formatBRL(tetoPequeno)} com ${pctRural.toFixed(1)}% de origem agropecuária (MCR 1-2).`;
+      } else if (rba <= tetoMedio) {
+        porte = 'Médio Produtor';
+        porteDesc = `RBA acima de ${formatBRL(tetoPequeno)} até ${formatBRL(tetoMedio)} com ${pctRural.toFixed(1)}% de origem agropecuária (MCR 1-2).`;
+      } else {
+        porte = 'Grande Produtor';
+        porteDesc = `RBA superior a ${formatBRL(tetoMedio)} (MCR 1-2).`;
+      }
+
+      // Avaliação PRONAF (MCR 10-2)
+      const pronafCriterios = [
+        { ok: tipoPessoa === 'PF' || tipoPessoa === 'COOP', txt: tipoPessoa === 'PJ' ? 'PRONAF exige Pessoa Física (ou cooperativa da agricultura familiar)' : 'Tipo de beneficiário compatível' },
+        { ok: possuiCaf, txt: possuiCaf ? 'CAF / DAP ativa informada' : 'Exige CAF / DAP ativa' },
+        { ok: rba <= tetoPequeno, txt: `RBA ${rba <= tetoPequeno ? 'dentro' : 'acima'} do teto de ${formatBRL(tetoPequeno)}` },
+        { ok: pctRural >= minRuralPronaf, txt: `Renda agropecuária de ${pctRural.toFixed(1)}% (mínimo ${minRuralPronaf}%)` },
+        { ok: modulos === null ? true : modulos <= 4, txt: modulos === null ? 'Área não informada (regra geral: até 4 módulos fiscais)' : `Área de ${modulos} módulos fiscais (limite geral: 4)` },
+        { ok: maoObraFamiliar, txt: maoObraFamiliar ? 'Mão de obra familiar e residência atendidas' : 'Exige mão de obra predominantemente familiar' }
+      ];
+      const elegivelPronaf = pronafCriterios.every(c => c.ok);
+
+      // Avaliação PRONAMP (MCR 8-1)
+      const pronampCriterios = [
+        { ok: tipoPessoa === 'PF' || tipoPessoa === 'PJ', txt: tipoPessoa === 'COOP' ? 'PRONAMP é voltado a produtores rurais PF/PJ' : 'Tipo de beneficiário compatível (PF/PJ)' },
+        { ok: rba <= tetoMedio, txt: `RBA ${rba <= tetoMedio ? 'dentro' : 'acima'} do teto de ${formatBRL(tetoMedio)}` },
+        { ok: pctRural >= minRuralGeral, txt: `Renda agropecuária de ${pctRural.toFixed(1)}% (mínimo ${minRuralGeral}%)` }
+      ];
+      const elegivelPronamp = pronampCriterios.every(c => c.ok);
+
+      // Demais Produtores / BNDES Agro / Moderfrota
+      const empresarialCriterios = [
+        { ok: true, txt: `Enquadrado como ${porte} no MCR 1-2` },
+        { ok: true, txt: 'Elegível a linhas de investimento (ex: BNDES Finame Agrícola, Moderfrota, PCA, RenovAgro) conforme condições do agente financeiro' }
+      ];
+
+      document.getElementById('enqPorteTitulo').textContent = porte;
+      document.getElementById('enqPorteDesc').textContent = porteDesc;
+      document.getElementById('resRba').textContent = formatBRL(rba);
+      document.getElementById('resTotal').textContent = formatBRL(rendaTotal);
+      document.getElementById('resPctRural').textContent = `${pctRural.toFixed(1)}%`;
+
+      const programas = [
+        { nome: 'PRONAF (MCR 10-2)', ok: elegivelPronaf, criterios: pronafCriterios },
+        { nome: 'PRONAMP (MCR 8-1)', ok: elegivelPronamp, criterios: pronampCriterios },
+        { nome: 'Demais Produtores / BNDES', ok: true, criterios: empresarialCriterios }
+      ];
+
+      document.getElementById('enqProgramsGrid').innerHTML = programas.map(p => `
+        <div class="program-card ${p.ok ? 'eligible' : ''}">
+          <div class="program-card-head">
+            <h3>${p.nome}</h3>
+            <span class="badge ${p.ok ? 'badge-ok' : 'badge-warn'}">${p.ok ? 'Elegível' : 'Não Elegível'}</span>
+          </div>
+          <ul class="criteria-list">
+            ${p.criterios.map(c => `<li><span>${c.ok ? '✅' : '❌'}</span><span>${c.txt}</span></li>`).join('')}
+          </ul>
+        </div>
+      `).join('');
+
+      document.getElementById('enqResults').style.display = 'block';
+      document.getElementById('btnCopiarParecer').disabled = false;
+
+      ultimoParecerTexto = [
+        `ENQUADRAMENTO DE CRÉDITO RURAL (MCR)`,
+        `Classificação (MCR 1-2): ${porte}`,
+        `RBA: ${formatBRL(rba)} | Renda Não Rural: ${formatBRL(rendaNaoRural)} | Total: ${formatBRL(rendaTotal)} (${pctRural.toFixed(1)}% agropecuária)`,
+        `PRONAF (MCR 10-2): ${elegivelPronaf ? 'Elegível' : 'Não elegível'}`,
+        `PRONAMP (MCR 8-1): ${elegivelPronamp ? 'Elegível' : 'Não elegível'}`,
+        `Demais Produtores / BNDES: Elegível`
+      ].join('\n');
+    }
+
+    function limparEnquadramento() {
+      document.getElementById('enqRba').value = '';
+      document.getElementById('enqRendaNaoRural').value = '';
+      document.getElementById('enqModulos').value = '';
+      document.getElementById('enqCaf').value = 'nao';
+      document.getElementById('enqMaoObra').value = 'sim';
+      document.getElementById('enqTipoPessoa').value = 'PF';
+      document.getElementById('enqResults').style.display = 'none';
+      document.getElementById('btnCopiarParecer').disabled = true;
+      ultimoParecerTexto = '';
+    }
+
+    function copiarParecer() {
+      if (!ultimoParecerTexto) return;
+      copiarTexto(ultimoParecerTexto, 'Parecer de enquadramento copiado!');
     }
   </script>
 </body>
