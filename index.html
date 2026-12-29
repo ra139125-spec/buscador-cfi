@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AGRO MACHINE • Solução e inovação para a sua terra</title>
+  <title>CAPITAL FARM INSIGHTS • Solução e inovação para a sua terra</title>
 
   <!-- Fonte Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -54,23 +54,23 @@
 </head>
 <body class="bg-[#f8faf8] text-slate-800 antialiased min-h-screen flex flex-col">
 
-  <!-- ==================== CABEÇALHO INSTITUCIONAL AGRO - MACHINE ==================== -->
+  <!-- ==================== CABEÇALHO INSTITUCIONAL CAPITAL FARM INSIGHTS ==================== -->
   <header class="bg-gradient-to-r from-[#003a20] via-[#004f2c] to-[#006837] text-white shadow-md relative">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 pb-4">
       <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-        <!-- Marca Agro - machine -->
+        <!-- Marca Capital Farm Insights (CFI) -->
         <div class="flex items-center gap-3.5">
           <div class="gold-badge text-[#003a20] font-extrabold text-sm px-3 py-2 rounded-xl tracking-wide flex items-center gap-1.5 border border-[#f6e7b8]/60">
             <!-- Ícone Espiga de Trigo -->
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
               <path d="M12 22V6M12 18c-3 0-5-2-5-5 3 0 5 2 5 5Zm0 0c3 0 5-2 5-5-3 0-5 2-5 5Zm0-6c-3 0-5-2-5-5 3 0 5 2 5 5Zm0 0c3 0 5-2 5-5-3 0-5 2-5 5Zm0-6c0-2.5 1.5-4 0-4s0 1.5 0 4Z" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
-            <span>AM</span>
+            <span>CFI</span>
           </div>
           <div>
-            <h1 class="text-xl sm:text-2xl font-extrabold tracking-wide leading-tight flex items-center gap-1.5 uppercase">
-              <span>AGRO</span>
-              <span class="text-[#f3df9e]">MACHINE</span>
+            <h1 class="text-xl sm:text-2xl font-extrabold tracking-wide leading-tight flex flex-wrap items-center gap-1.5 uppercase">
+              <span>CAPITAL FARM</span>
+              <span class="text-[#f3df9e]">INSIGHTS</span>
             </h1>
             <p class="text-xs sm:text-sm text-emerald-100/90">
               Solução e inovação para a sua terra
@@ -1085,7 +1085,7 @@
       return `
         <div class="flex flex-col items-center justify-center w-full h-full bg-gradient-to-br from-emerald-50/55 via-white to-[#fbf5e4]/80 rounded-lg">
           ${svgIcon}
-          <span class="text-[10px] font-semibold uppercase tracking-wider text-[#9e7823] mt-0.5">${categoria || 'AGRO MACHINE'}</span>
+          <span class="text-[10px] font-semibold uppercase tracking-wider text-[#9e7823] mt-0.5">${categoria || 'CAPITAL FARM INSIGHTS'}</span>
         </div>
       `;
     }
@@ -1681,7 +1681,7 @@
       doc.setTextColor(255, 255, 255);
       doc.setFont('helvetica', 'bold');
       doc.setFontSize(15);
-      doc.text('AGRO MACHINE — SIMULAÇÃO DE CRÉDITO RURAL 2026/2027', 14, 12);
+      doc.text('CAPITAL FARM INSIGHTS (CFI) — SIMULAÇÃO DE CRÉDITO RURAL 2026/2027', 14, 12);
       doc.setFont('helvetica', 'normal');
       doc.setFontSize(9.5);
       doc.setTextColor(243, 223, 158);
@@ -1758,7 +1758,7 @@
         margin: { left: 14, right: 14 }
       });
 
-      doc.save(`agro_machine_simulacao_${s.porte.toLowerCase()}_${formatarDataISO(new Date())}.pdf`);
+      doc.save(`capital_farm_insights_simulacao_${s.porte.toLowerCase()}_${formatarDataISO(new Date())}.pdf`);
       mostrarToast('PDF em paisagem exportado com sucesso!');
     }
 
@@ -1778,7 +1778,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `agro_machine_catalogo_cfi.csv`;
+      a.download = `capital_farm_insights_catalogo_cfi.csv`;
       a.click();
       URL.revokeObjectURL(url);
       mostrarToast('Arquivo CSV exportado!');
