@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Consulta Catálogo CFI | Crédito Rural</title>
+  <title>CFI | Capital Farm Insights</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -76,13 +76,13 @@
       color: rgba(255, 255, 255, 0.82);
     }
 
-    /* Abas no cabeçalho */
+    /* Abas no cabeçalho preservando a identidade visual */
     .header-tabs {
       display: inline-flex;
-      background: rgba(0, 0, 0, 0.22);
+      background: rgba(0, 0, 0, 0.2);
       padding: 4px;
       border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.15);
       gap: 4px;
     }
 
@@ -90,7 +90,7 @@
       padding: 9px 16px;
       border-radius: 7px;
       background: transparent;
-      color: rgba(255, 255, 255, 0.85);
+      color: rgba(255, 255, 255, 0.86);
       font-size: 0.88rem;
       font-weight: 600;
       border: none;
@@ -144,7 +144,7 @@
 
     .groups-dropdown {
       display: none;
-      width: 245px;
+      width: 250px;
       max-height: 70vh;
       overflow-y: auto;
       background: #FFFFFF;
@@ -211,12 +211,8 @@
       padding: 0 20px;
     }
 
-    .tab-panel {
-      display: none;
-    }
-    .tab-panel.active {
-      display: block;
-    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
 
     .card {
       background: var(--bg-card);
@@ -245,7 +241,7 @@
       padding: 12px 16px;
       border: 1.5px solid var(--border-color);
       border-radius: 8px;
-      font-size: 0.95rem;
+      font-size: 0.98rem;
       font-family: inherit;
       color: var(--text-main);
       background: #FFFFFF;
@@ -584,7 +580,6 @@
     }
     .badge-ok { background: #DCFCE7; color: #166534; }
     .badge-warn { background: #FEE2E2; color: #991B1B; }
-    .badge-info { background: #DBEAFE; color: #1E40AF; }
 
     .empty-state {
       text-align: center;
@@ -593,7 +588,7 @@
       grid-column: 1 / -1;
     }
 
-    /* Estilos da Aba Enquadramento */
+    /* Aba Enquadramento (mesmo padrão visual dos cards) */
     .enq-header {
       display: flex;
       justify-content: space-between;
@@ -778,21 +773,16 @@
     .toast.show { opacity: 1; transform: translateY(0); }
 
     @media (max-width: 900px) {
-      .left-floating-menu {
-        left: 8px;
-      }
-      .groups-trigger {
-        padding: 10px 8px;
-        font-size: 0.72rem;
-      }
+      .left-floating-menu { left: 8px; }
+      .groups-trigger { padding: 10px 8px; font-size: 0.72rem; }
     }
   </style>
 </head>
 <body>
 
-  <!-- Menu suspenso centralizado na lateral esquerda (Grupos de Produtos) -->
-  <aside class="left-floating-menu" id="leftFloatingMenu">
-    <button class="groups-trigger" id="btnGroupsToggle" onclick="toggleGruposMenu()" title="Filtrar por grupo de máquinas e equipamentos">
+  <!-- Menu suspenso centralizado na lateral esquerda -->
+  <aside class="left-floating-menu" id="leftFloatingMenu" aria-label="Menu de grupos de produtos">
+    <button type="button" class="groups-trigger" id="btnGroupsToggle" aria-expanded="false" aria-controls="groupsDropdown" onclick="toggleGruposMenu()">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
         <line x1="3" y1="6" x2="21" y2="6"></line>
         <line x1="3" y1="12" x2="21" y2="12"></line>
@@ -801,10 +791,10 @@
       <span>Grupos</span>
     </button>
 
-    <div class="groups-dropdown" id="groupsDropdown">
+    <div class="groups-dropdown" id="groupsDropdown" role="menu">
       <div class="groups-dropdown-header">
         <span>Grupos de Produtos</span>
-        <span style="font-size: 0.7rem; color: var(--text-muted); font-weight: 500;">CFI Rural</span>
+        <span style="font-size: 0.7rem; color: var(--text-muted); font-weight: 500;">CFI</span>
       </div>
       <div id="groupsList"></div>
     </div>
@@ -815,36 +805,36 @@
       <div class="brand">
         <div class="brand-badge">CFI</div>
         <div>
-          <h1>Consulta Catálogo BNDES CFI</h1>
-          <p>Pesquisa completa de bens financiáveis para operações de Crédito Rural</p>
+          <h1>Capital Farm Insights</h1>
+          <p>Pesquisa completa de bens financiáveis e enquadramento para operações de Crédito Rural</p>
         </div>
       </div>
 
       <nav class="header-tabs" aria-label="Navegação principal">
-        <button class="tab-btn active" id="tabBtnCatalogo" onclick="mudarAba('catalogo')">Catálogo CFI</button>
-        <button class="tab-btn" id="tabBtnEnquadramento" onclick="mudarAba('enquadramento')">Enquadramento</button>
+        <button type="button" class="tab-btn active" id="tabBtnCatalogo" data-tab="catalogo" onclick="mudarAba('catalogo')">Catálogo CFI</button>
+        <button type="button" class="tab-btn" id="tabBtnEnquadramento" data-tab="enquadramento" onclick="mudarAba('enquadramento')">Enquadramento</button>
       </nav>
     </div>
   </header>
 
   <main>
-    <!-- ABA 1: CATÁLOGO CFI (Original preservado) -->
-    <section class="tab-panel active" id="panelCatalogo">
+    <!-- ABA 1: CATÁLOGO CFI -->
+    <section class="tab-panel active" id="panelCatalogo" data-panel="catalogo">
       <div class="card">
-        <div class="search-bar">
+        <form class="search-bar" id="formBusca" onsubmit="event.preventDefault(); buscarTudo();">
           <div class="input-wrapper">
-            <input type="text" id="keyword" placeholder="Digite o equipamento ou código FINAME (ex: Trator, Colheitadeira, Pulverizador, Plantadeira)..." />
+            <input type="text" id="keyword" name="q" autocomplete="off" placeholder="Digite o equipamento ou código FINAME (ex: Trator, Colheitadeira, Pulverizador, Plantadeira)..." />
           </div>
-          <button class="btn-primary" id="btnBuscar" onclick="buscarTudo()">
+          <button type="submit" class="btn-primary" id="btnBuscar">
             Buscar Lista Completa
           </button>
-          <button class="btn-export" id="btnExportar" onclick="exportarCSV()" disabled>
+          <button type="button" class="btn-export" id="btnExportar" onclick="exportarCSV()" disabled>
             Exportar Excel (CSV)
           </button>
-        </div>
+        </form>
 
         <div class="status-area">
-          <div class="status-text" id="status">Digite um produto acima ou selecione um grupo no menu lateral esquerdo para consultar na base do BNDES.</div>
+          <div class="status-text" id="status" role="status" aria-live="polite">Digite um produto acima ou selecione um grupo no menu lateral esquerdo para consultar.</div>
           <div class="progress-track" id="progressTrack">
             <div class="progress-fill" id="progressFill"></div>
           </div>
@@ -858,14 +848,14 @@
           </div>
 
           <div class="local-filters">
-            <input type="text" id="filtroLocal" placeholder="Filtrar fabricante, modelo, NCM ou FINAME..." oninput="renderizar()" />
+            <input type="text" id="filtroLocal" name="filtroLocal" placeholder="Filtrar fabricante, modelo, NCM ou FINAME..." oninput="renderizar()" />
             <label class="checkbox-label">
-              <input type="checkbox" id="apenasFinanciaveis" onchange="renderizar()" />
+              <input type="checkbox" id="apenasFinanciaveis" name="apenasFinanciaveis" onchange="renderizar()" />
               Apenas Financiáveis
             </label>
             <div class="view-toggle">
-              <button class="view-btn active" id="btnViewCards" onclick="mudarVisualizacao('cards')">Cards</button>
-              <button class="view-btn" id="btnViewTabela" onclick="mudarVisualizacao('tabela')">Tabela</button>
+              <button type="button" class="view-btn active" id="btnViewCards" onclick="mudarVisualizacao('cards')">Cards</button>
+              <button type="button" class="view-btn" id="btnViewTabela" onclick="mudarVisualizacao('tabela')">Tabela</button>
             </div>
           </div>
         </div>
@@ -899,91 +889,93 @@
     </section>
 
     <!-- ABA 2: ENQUADRAMENTO MCR -->
-    <section class="tab-panel" id="panelEnquadramento">
+    <section class="tab-panel" id="panelEnquadramento" data-panel="enquadramento">
       <div class="card">
         <div class="enq-header">
           <div>
             <h2>Enquadramento do Beneficiário — Crédito Rural (MCR)</h2>
             <p>Classificação de porte (MCR 1-2) e verificação de elegibilidade para PRONAF (MCR 10-2), PRONAMP (MCR 8-1) e linhas empresariais.</p>
           </div>
-          <button class="btn-export" id="btnCopiarParecer" onclick="copiarParecer()" disabled>
+          <button type="button" class="btn-export" id="btnCopiarParecer" onclick="copiarParecer()" disabled>
             Copiar Parecer
           </button>
         </div>
 
-        <div class="enq-grid">
-          <div class="form-group">
-            <label for="enqRba">Renda Bruta Agropecuária Anual (RBA)</label>
-            <input type="text" id="enqRba" placeholder="Ex: 450.000,00" oninput="calcularEnquadramento()" />
-            <span class="form-hint">Receita bruta anual da atividade rural (12 meses).</span>
-          </div>
-
-          <div class="form-group">
-            <label for="enqRendaNaoRural">Renda Bruta Não Agropecuária Anual</label>
-            <input type="text" id="enqRendaNaoRural" placeholder="Ex: 0,00" oninput="calcularEnquadramento()" />
-            <span class="form-hint">Outras rendas fora da atividade agropecuária.</span>
-          </div>
-
-          <div class="form-group">
-            <label for="enqTipoPessoa">Tipo de Beneficiário</label>
-            <select id="enqTipoPessoa" onchange="calcularEnquadramento()">
-              <option value="PF">Produtor Rural — Pessoa Física</option>
-              <option value="PJ">Produtor Rural — Pessoa Jurídica</option>
-              <option value="COOP">Cooperativa de Produção Agropecuária</option>
-            </select>
-          </div>
-
-          <div class="form-group">
-            <label for="enqCaf">Possui CAF / DAP ativa?</label>
-            <select id="enqCaf" onchange="calcularEnquadramento()">
-              <option value="nao">Não</option>
-              <option value="sim">Sim (Agricultura Familiar)</option>
-            </select>
-            <span class="form-hint">Obrigatório para enquadramento no PRONAF.</span>
-          </div>
-
-          <div class="form-group">
-            <label for="enqModulos">Área do Estabelecimento (Módulos Fiscais)</label>
-            <input type="number" id="enqModulos" step="0.1" min="0" placeholder="Ex: 3.5" oninput="calcularEnquadramento()" />
-            <span class="form-hint">Regra geral PRONAF: até 4 módulos fiscais.</span>
-          </div>
-
-          <div class="form-group">
-            <label for="enqMaoObra">Mão de obra familiar e residência no local/próximo?</label>
-            <select id="enqMaoObra" onchange="calcularEnquadramento()">
-              <option value="sim">Sim</option>
-              <option value="nao">Não</option>
-            </select>
-            <span class="form-hint">Critério de agricultura familiar (MCR 10-2).</span>
-          </div>
-        </div>
-
-        <details class="config-box">
-          <summary>Ajustar tetos de referência do MCR (opcional)</summary>
-          <div class="enq-grid" style="margin-top: 12px;">
+        <form id="formEnquadramento" onsubmit="event.preventDefault(); calcularEnquadramento(true);">
+          <div class="enq-grid">
             <div class="form-group">
-              <label for="cfgTetoPequeno">Teto Pequeno / PRONAF (R$)</label>
-              <input type="number" id="cfgTetoPequeno" value="500000" step="10000" oninput="calcularEnquadramento()" />
+              <label for="enqRba">Renda Bruta Agropecuária Anual (RBA)</label>
+              <input type="text" id="enqRba" name="rba" placeholder="Ex: 450.000,00" oninput="calcularEnquadramento(false)" />
+              <span class="form-hint">Receita bruta anual da atividade rural (12 meses).</span>
             </div>
+
             <div class="form-group">
-              <label for="cfgTetoMedio">Teto Médio / PRONAMP (R$)</label>
-              <input type="number" id="cfgTetoMedio" value="3500000" step="50000" oninput="calcularEnquadramento()" />
+              <label for="enqRendaNaoRural">Renda Bruta Não Agropecuária Anual</label>
+              <input type="text" id="enqRendaNaoRural" name="rendaNaoRural" placeholder="Ex: 0,00" oninput="calcularEnquadramento(false)" />
+              <span class="form-hint">Outras rendas fora da atividade agropecuária.</span>
             </div>
+
             <div class="form-group">
-              <label for="cfgMinRuralGeral">% Mín. Renda Rural (MCR 1-2 / PRONAMP)</label>
-              <input type="number" id="cfgMinRuralGeral" value="80" min="0" max="100" oninput="calcularEnquadramento()" />
+              <label for="enqTipoPessoa">Tipo de Beneficiário</label>
+              <select id="enqTipoPessoa" name="tipoPessoa" onchange="calcularEnquadramento(false)">
+                <option value="PF">Produtor Rural — Pessoa Física</option>
+                <option value="PJ">Produtor Rural — Pessoa Jurídica</option>
+                <option value="COOP">Cooperativa de Produção Agropecuária</option>
+              </select>
             </div>
+
             <div class="form-group">
-              <label for="cfgMinRuralPronaf">% Mín. Renda Rural/Estab. (PRONAF)</label>
-              <input type="number" id="cfgMinRuralPronaf" value="50" min="0" max="100" oninput="calcularEnquadramento()" />
+              <label for="enqCaf">Possui CAF / DAP ativa?</label>
+              <select id="enqCaf" name="possuiCaf" onchange="calcularEnquadramento(false)">
+                <option value="nao">Não</option>
+                <option value="sim">Sim (Agricultura Familiar)</option>
+              </select>
+              <span class="form-hint">Obrigatório para enquadramento no PRONAF.</span>
+            </div>
+
+            <div class="form-group">
+              <label for="enqModulos">Área do Estabelecimento (Módulos Fiscais)</label>
+              <input type="number" id="enqModulos" name="modulosFiscais" step="0.1" min="0" placeholder="Ex: 3.5" oninput="calcularEnquadramento(false)" />
+              <span class="form-hint">Regra geral PRONAF: até 4 módulos fiscais.</span>
+            </div>
+
+            <div class="form-group">
+              <label for="enqMaoObra">Mão de obra familiar e residência no local/próximo?</label>
+              <select id="enqMaoObra" name="maoObraFamiliar" onchange="calcularEnquadramento(false)">
+                <option value="sim">Sim</option>
+                <option value="nao">Não</option>
+              </select>
+              <span class="form-hint">Critério de agricultura familiar (MCR 10-2).</span>
             </div>
           </div>
-        </details>
 
-        <div class="enq-actions">
-          <button class="btn-primary" onclick="calcularEnquadramento()">Calcular Enquadramento</button>
-          <button class="btn-export" onclick="limparEnquadramento()">Limpar Dados</button>
-        </div>
+          <details class="config-box">
+            <summary>Ajustar tetos de referência do MCR (opcional)</summary>
+            <div class="enq-grid" style="margin-top: 12px;">
+              <div class="form-group">
+                <label for="cfgTetoPequeno">Teto Pequeno / PRONAF (R$)</label>
+                <input type="number" id="cfgTetoPequeno" name="tetoPequeno" value="500000" step="10000" oninput="calcularEnquadramento(false)" />
+              </div>
+              <div class="form-group">
+                <label for="cfgTetoMedio">Teto Médio / PRONAMP (R$)</label>
+                <input type="number" id="cfgTetoMedio" name="tetoMedio" value="3500000" step="50000" oninput="calcularEnquadramento(false)" />
+              </div>
+              <div class="form-group">
+                <label for="cfgMinRuralGeral">% Mín. Renda Rural (MCR 1-2 / PRONAMP)</label>
+                <input type="number" id="cfgMinRuralGeral" name="minRuralGeral" value="80" min="0" max="100" oninput="calcularEnquadramento(false)" />
+              </div>
+              <div class="form-group">
+                <label for="cfgMinRuralPronaf">% Mín. Renda Rural/Estab. (PRONAF)</label>
+                <input type="number" id="cfgMinRuralPronaf" name="minRuralPronaf" value="50" min="0" max="100" oninput="calcularEnquadramento(false)" />
+              </div>
+            </div>
+          </details>
+
+          <div class="enq-actions">
+            <button type="submit" class="btn-primary" id="btnCalcularEnq">Calcular Enquadramento</button>
+            <button type="button" class="btn-export" onclick="limparEnquadramento()">Limpar Dados</button>
+          </div>
+        </form>
 
         <div class="enq-results" id="enqResults">
           <div class="enq-summary-banner">
@@ -1005,16 +997,32 @@
     </section>
   </main>
 
-  <div class="toast" id="toast">Código FINAME copiado!</div>
+  <div class="toast" id="toast" role="status" aria-live="polite">Código FINAME copiado!</div>
 
   <script>
-    let todosItens = [];
-    let itensFiltradosAtuais = [];
-    let modoVisualizacao = 'cards';
-    let grupoAtivo = '';
-    let ultimoParecerTexto = '';
+    /**
+     * =========================================================================
+     * CAMADA DE INTEGRAÇÃO COM O BACK-END (CFI - Capital Farm Insights)
+     * Ajuste apenas `baseUrl` e `endpoints` para apontar para o seu servidor.
+     * =========================================================================
+     */
+    const API_CONFIG = {
+      // Ex: '/api' (mesmo domínio/porta) ou 'http://localhost:3000/api'
+      baseUrl: '/api',
+      useBackendFirst: true,
+      timeoutMs: 15000,
+      endpoints: {
+        produtos: '/produtos',
+        produtoDetalhe: (codigo) => `/produtos/${encodeURIComponent(codigo)}`,
+        produtoFoto: (codigo) => `/produtos/${encodeURIComponent(codigo)}/foto`,
+        grupos: '/grupos',
+        enquadramento: '/enquadramento'
+      },
+      // Fallback direto para a API pública do BNDES caso o Back-end não responda
+      bndesFallbackBase: 'https://gateway.apis.bndes.gov.br/catalogoCFI/web/itemfinanciavel'
+    };
 
-    const GRUPOS_PRODUTOS = [
+    const GRUPOS_PADRAO = [
       { nome: 'Tratores', termo: 'Trator', tag: 'Tração' },
       { nome: 'Colheitadeiras', termo: 'Colheitadeira', tag: 'Colheita' },
       { nome: 'Pulverizadores', termo: 'Pulverizador', tag: 'Defensivos' },
@@ -1032,6 +1040,13 @@
       { nome: 'Drones Agrícolas', termo: 'Drone', tag: 'Precisão' }
     ];
 
+    let todosItens = [];
+    let itensFiltradosAtuais = [];
+    let modoVisualizacao = 'cards';
+    let grupoAtivo = '';
+    let ultimoParecerTexto = '';
+    let abortControllerBusca = null;
+
     const ICONE_SEM_FOTO = `
       <div class="no-img">
         <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
@@ -1043,16 +1058,67 @@
       </div>
     `;
 
-    // Inicializa menu lateral de grupos
-    (function initGrupos() {
+    /**
+     * Cliente HTTP padrão com timeout e suporte a AbortController
+     */
+    async function apiFetch(url, options = {}) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), API_CONFIG.timeoutMs);
+
+      if (options.signal) {
+        options.signal.addEventListener('abort', () => controller.abort());
+      }
+
+      try {
+        const resp = await fetch(url, {
+          ...options,
+          signal: controller.signal,
+          headers: {
+            'Accept': 'application/json',
+            ...(options.body ? { 'Content-Type': 'application/json' } : {}),
+            ...(options.headers || {})
+          }
+        });
+
+        if (!resp.ok) {
+          throw new Error(`HTTP ${resp.status}`);
+        }
+        return await resp.json();
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
+    /**
+     * Inicialização: tenta buscar os grupos do Back-end; se indisponível, usa GRUPOS_PADRAO
+     */
+    async function inicializarGrupos() {
+      let grupos = GRUPOS_PADRAO;
+
+      if (API_CONFIG.useBackendFirst) {
+        try {
+          const data = await apiFetch(`${API_CONFIG.baseUrl}${API_CONFIG.endpoints.grupos}`);
+          const lista = Array.isArray(data) ? data : (data.grupos || data.itens || []);
+          if (lista.length > 0) grupos = lista;
+        } catch (_) {
+          // Usa grupos padrão silenciosamente
+        }
+      }
+
       const container = document.getElementById('groupsList');
-      container.innerHTML = GRUPOS_PRODUTOS.map(g => `
-        <button class="group-item" data-termo="${g.termo}" onclick="selecionarGrupo('${g.termo.replace(/'/g, "\\'")}')">
-          <span>${g.nome}</span>
-          <span class="group-tag">${g.tag}</span>
-        </button>
-      `).join('');
-    })();
+      container.innerHTML = grupos.map(g => {
+        const termo = g.termo || g.slug || g.nome;
+        const tag = g.tag || g.categoria || '';
+        return `
+          <button type="button" class="group-item" role="menuitem" data-termo="${escapeHtml(termo)}" onclick="selecionarGrupo('${escapeHtml(termo).replace(/'/g, "\\'")}')">
+            <span>${escapeHtml(g.nome)}</span>
+            ${tag ? `<span class="group-tag">${escapeHtml(tag)}</span>` : ''}
+          </button>
+        `;
+      }).join('');
+    }
+
+    inicializarGrupos();
 
     // Fecha o menu lateral ao clicar fora
     document.addEventListener('click', (e) => {
@@ -1060,15 +1126,14 @@
       const dropdown = document.getElementById('groupsDropdown');
       if (menu && !menu.contains(e.target)) {
         dropdown.classList.remove('open');
+        document.getElementById('btnGroupsToggle').setAttribute('aria-expanded', 'false');
       }
     });
 
-    document.getElementById('keyword').addEventListener('keypress', (e) => {
-      if (e.key === 'Enter') buscarTudo();
-    });
-
     function toggleGruposMenu() {
-      document.getElementById('groupsDropdown').classList.toggle('open');
+      const dropdown = document.getElementById('groupsDropdown');
+      const aberto = dropdown.classList.toggle('open');
+      document.getElementById('btnGroupsToggle').setAttribute('aria-expanded', String(aberto));
     }
 
     function selecionarGrupo(termo) {
@@ -1077,9 +1142,10 @@
         btn.classList.toggle('active', btn.dataset.termo === termo);
       });
       document.getElementById('groupsDropdown').classList.remove('open');
+      document.getElementById('btnGroupsToggle').setAttribute('aria-expanded', 'false');
       mudarAba('catalogo');
       document.getElementById('keyword').value = termo;
-      buscarTudo();
+      buscarTudo(termo);
     }
 
     function mudarAba(aba) {
@@ -1091,8 +1157,12 @@
     }
 
     function getFotoUrl(item) {
+      if (item.fotoUrl) return item.fotoUrl;
       if (!item.possuiImagem || !item.codigoFiname) return null;
-      return `https://gateway.apis.bndes.gov.br/catalogoCFI/web/itemfinanciavel/${item.codigoFiname}/foto`;
+      if (item.origem === 'backend') {
+        return `${API_CONFIG.baseUrl}${API_CONFIG.endpoints.produtoFoto(item.codigoFiname)}`;
+      }
+      return `${API_CONFIG.bndesFallbackBase}/${item.codigoFiname}/foto`;
     }
 
     function formatarCNPJ(cnpj) {
@@ -1112,15 +1182,15 @@
 
     function escapeHtml(str) {
       return String(str ?? '')
-        .replace(/&/g, '&')
-        .replace(/</g, '<')
-        .replace(/>/g, '>')
-        .replace(/"/g, '"')
-        .replace(/'/g, ''');
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
     }
 
-    function normalizarItem(raw) {
-      const codigoFiname = raw.codigoFiname || raw.codigo || raw.id || '';
+    function normalizarItem(raw, origem = 'backend') {
+      const codigoFiname = raw.codigoFiname || raw.codigo || raw.finame || raw.id || '';
       const nome = raw.nome || raw.descricao || raw.produto || '-';
       const modelo = raw.modelo || raw.descricaoModelo || '-';
       const fabricante = raw.fabricante?.nome || raw.nomeFabricante || raw.fabricante || '-';
@@ -1137,7 +1207,7 @@
         ? String(situacaoRaw)
         : (financiavel ? 'Financiável' : 'Não Financiável');
 
-      const possuiImagem = Boolean(raw.possuiImagem ?? raw.temImagem ?? raw.imagem ?? codigoFiname);
+      const possuiImagem = Boolean(raw.possuiImagem ?? raw.temImagem ?? raw.fotoUrl ?? raw.imagem ?? codigoFiname);
 
       return {
         codigoFiname: String(codigoFiname),
@@ -1148,8 +1218,20 @@
         ncm: String(ncm),
         financiavel,
         situacaoTexto,
-        possuiImagem
+        possuiImagem,
+        fotoUrl: raw.fotoUrl || raw.imagemUrl || null,
+        origem
       };
+    }
+
+    function extrairPaginacao(data, pagina, tamanhoPagina) {
+      if (Array.isArray(data)) {
+        return { itens: data, totalPaginas: 1, totalElementos: data.length };
+      }
+      const itens = data.itens || data.conteudo || data.content || data.items || data.resultados || data.data || [];
+      const totalPaginas = data.totalPaginas ?? data.totalPages ?? (itens.length < tamanhoPagina ? pagina + 1 : pagina + 2);
+      const totalElementos = data.totalElementos ?? data.totalElements ?? data.total ?? itens.length;
+      return { itens, totalPaginas, totalElementos };
     }
 
     function setStatus(msg, isError = false) {
@@ -1158,25 +1240,43 @@
       el.classList.toggle('error', isError);
     }
 
-    async function consultarPaginaCFI(termo, pagina, tamanhoPagina) {
-      const base = 'https://gateway.apis.bndes.gov.br/catalogoCFI/web/itemfinanciavel';
+    async function consultarPagina(termo, grupo, pagina, tamanhoPagina, signal) {
       const somenteNumeros = /^\d{5,}$/.test(termo.trim());
 
-      // Se o usuário digitou um código FINAME exato, consulta direto o item primeiro
-      if (somenteNumeros && pagina === 0) {
+      // 1) Tenta primeiro o Back-end próprio (CFI)
+      if (API_CONFIG.useBackendFirst) {
         try {
-          const respDireta = await fetch(`${base}/${encodeURIComponent(termo.trim())}`, {
-            headers: { 'Accept': 'application/json' }
-          });
-          if (respDireta.ok) {
-            const dado = await respDireta.json();
+          if (somenteNumeros && pagina === 0) {
+            const dado = await apiFetch(`${API_CONFIG.baseUrl}${API_CONFIG.endpoints.produtoDetalhe(termo.trim())}`, { signal });
             if (dado && (dado.codigoFiname || dado.codigo || dado.id)) {
-              return { itens: [dado], totalPaginas: 1, totalElementos: 1 };
+              return { itens: [dado], totalPaginas: 1, totalElementos: 1, origem: 'backend' };
             }
           }
-        } catch (_) {
-          // Segue para a busca paginada padrão
+
+          const params = new URLSearchParams({
+            q: termo,
+            pagina: String(pagina),
+            tamanhoPagina: String(tamanhoPagina)
+          });
+          if (grupo) params.set('grupo', grupo);
+
+          const data = await apiFetch(`${API_CONFIG.baseUrl}${API_CONFIG.endpoints.produtos}?${params.toString()}`, { signal });
+          return { ...extrairPaginacao(data, pagina, tamanhoPagina), origem: 'backend' };
+        } catch (errBack) {
+          if (errBack.name === 'AbortError') throw errBack;
+          // Prossegue para o fallback direto do BNDES
         }
+      }
+
+      // 2) Fallback direto para o Gateway BNDES
+      const base = API_CONFIG.bndesFallbackBase;
+      if (somenteNumeros && pagina === 0) {
+        try {
+          const dado = await apiFetch(`${base}/${encodeURIComponent(termo.trim())}`, { signal });
+          if (dado && (dado.codigoFiname || dado.codigo || dado.id)) {
+            return { itens: [dado], totalPaginas: 1, totalElementos: 1, origem: 'bndes' };
+          }
+        } catch (_) {}
       }
 
       const urlsTentativa = [
@@ -1188,36 +1288,26 @@
       let ultimoErro = null;
       for (const url of urlsTentativa) {
         try {
-          const resp = await fetch(url, { headers: { 'Accept': 'application/json' } });
-          if (!resp.ok) {
-            ultimoErro = new Error(`HTTP ${resp.status}`);
-            continue;
-          }
-          const data = await resp.json();
-
-          if (Array.isArray(data)) {
-            return { itens: data, totalPaginas: 1, totalElementos: data.length };
-          }
-
-          const lista = data.conteudo || data.content || data.itens || data.items || data.resultados || [];
-          const totalPaginas = data.totalPaginas ?? data.totalPages ?? (lista.length < tamanhoPagina ? pagina + 1 : pagina + 2);
-          const totalElementos = data.totalElementos ?? data.totalElements ?? data.total ?? lista.length;
-
-          return { itens: lista, totalPaginas, totalElementos };
+          const data = await apiFetch(url, { signal });
+          return { ...extrairPaginacao(data, pagina, tamanhoPagina), origem: 'bndes' };
         } catch (err) {
+          if (err.name === 'AbortError') throw err;
           ultimoErro = err;
         }
       }
 
-      throw ultimoErro || new Error('Não foi possível conectar à API do BNDES CFI.');
+      throw ultimoErro || new Error('Não foi possível obter resposta do Back-end nem do Gateway BNDES.');
     }
 
-    async function buscarTudo() {
+    async function buscarTudo(grupoSelecionado = '') {
       const termo = document.getElementById('keyword').value.trim();
       if (!termo) {
         setStatus('Digite um produto, palavra-chave ou código FINAME para pesquisar.', true);
         return;
       }
+
+      if (abortControllerBusca) abortControllerBusca.abort();
+      abortControllerBusca = new AbortController();
 
       const btnBuscar = document.getElementById('btnBuscar');
       const btnExportar = document.getElementById('btnExportar');
@@ -1228,7 +1318,7 @@
       btnExportar.disabled = true;
       progressTrack.style.display = 'block';
       progressFill.style.width = '8%';
-      setStatus(`Consultando "${termo}" no Catálogo BNDES CFI...`);
+      setStatus(`Consultando "${termo}"...`);
 
       todosItens = [];
       const tamanhoPagina = 100;
@@ -1239,10 +1329,17 @@
         let totalPaginas = 1;
 
         while (pagina < totalPaginas && pagina < limitePaginas) {
-          const res = await consultarPaginaCFI(termo, pagina, tamanhoPagina);
+          const res = await consultarPagina(
+            termo,
+            grupoSelecionado || (grupoAtivo === termo ? grupoAtivo : ''),
+            pagina,
+            tamanhoPagina,
+            abortControllerBusca.signal
+          );
+
           if (!res.itens || res.itens.length === 0) break;
 
-          todosItens.push(...res.itens.map(normalizarItem));
+          todosItens.push(...res.itens.map(item => normalizarItem(item, res.origem)));
           totalPaginas = Math.min(res.totalPaginas || 1, limitePaginas);
 
           const pct = Math.min(100, Math.round(((pagina + 1) / totalPaginas) * 100));
@@ -1262,7 +1359,7 @@
         todosItens = Array.from(mapaUnicos.values());
 
         if (todosItens.length === 0) {
-          setStatus(`Nenhum produto encontrado para "${termo}". Tente um termo mais genérico (ex: Trator, Colheitadeira, Pulverizador).`);
+          setStatus(`Nenhum produto encontrado para "${termo}". Tente um termo mais genérico ou selecione um grupo no menu lateral.`);
           document.getElementById('controlsBar').style.display = 'none';
           document.getElementById('cardsGrid').innerHTML = `<div class="empty-state">Nenhum item retornado para "<strong>${escapeHtml(termo)}</strong>".</div>`;
           document.getElementById('tabelaCorpo').innerHTML = '';
@@ -1273,10 +1370,8 @@
           renderizar();
         }
       } catch (err) {
-        const avisoCors = window.location.protocol === 'file:'
-          ? ' Dica: abrir o HTML direto do computador (file://) pode sofrer bloqueio de CORS pelo navegador; execute via servidor local (ex: Live Server no VS Code) ou proxy.'
-          : ' Verifique se o gateway do BNDES está acessível na sua rede ou se há bloqueio de CORS.';
-        setStatus(`Falha ao consultar a base do BNDES (${err.message}).${avisoCors}`, true);
+        if (err.name === 'AbortError') return;
+        setStatus(`Falha ao consultar os produtos (${err.message}). Verifique se o Back-end está ativo em "${API_CONFIG.baseUrl}${API_CONFIG.endpoints.produtos}".`, true);
       } finally {
         btnBuscar.disabled = false;
         setTimeout(() => {
@@ -1325,7 +1420,7 @@
           : ICONE_SEM_FOTO;
 
         return `
-          <article class="product-card">
+          <article class="product-card" data-finame="${escapeHtml(item.codigoFiname)}">
             <div class="product-img-box">
               ${imgHtml}
               <span class="badge ${badgeClass} card-badge-pos">${escapeHtml(item.situacaoTexto)}</span>
@@ -1340,7 +1435,7 @@
                 </div>
                 <div class="meta-row">
                   <span>FINAME:</span>
-                  <button class="code-btn" onclick="copiarCodigo('${escapeHtml(item.codigoFiname)}')" title="Copiar código FINAME">
+                  <button type="button" class="code-btn" onclick="copiarCodigo('${escapeHtml(item.codigoFiname)}')" title="Copiar código FINAME">
                     ${escapeHtml(item.codigoFiname || '-')}
                   </button>
                 </div>
@@ -1366,14 +1461,14 @@
         const fotoUrl = getFotoUrl(item);
         const badgeClass = item.financiavel ? 'badge-ok' : 'badge-warn';
         return `
-          <tr>
+          <tr data-finame="${escapeHtml(item.codigoFiname)}">
             <td>
               ${fotoUrl
                 ? `<img class="thumb-img" src="${fotoUrl}" alt="" loading="lazy" onerror="this.style.display='none'" />`
                 : '-'}
             </td>
             <td>
-              <button class="code-btn" onclick="copiarCodigo('${escapeHtml(item.codigoFiname)}')">
+              <button type="button" class="code-btn" onclick="copiarCodigo('${escapeHtml(item.codigoFiname)}')">
                 ${escapeHtml(item.codigoFiname || '-')}
               </button>
             </td>
@@ -1441,13 +1536,13 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `catalogo-cfi-${(document.getElementById('keyword').value.trim() || 'produtos').replace(/\s+/g, '_')}.csv`;
+      a.download = `cfi-catalogo-${(document.getElementById('keyword').value.trim() || 'produtos').replace(/\s+/g, '_')}.csv`;
       a.click();
       URL.revokeObjectURL(url);
       mostrarToast('Arquivo CSV exportado com sucesso!');
     }
 
-    /* ================= ABA ENQUADRAMENTO (MCR) ================= */
+    /* ================= ABA ENQUADRAMENTO (MCR + INTEGRAÇÃO BACK-END) ================= */
     function parseBRL(valor) {
       if (!valor) return 0;
       const limpo = String(valor).replace(/[^\d,.-]/g, '').replace(/\./g, '').replace(',', '.');
@@ -1459,31 +1554,31 @@
       return (num || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
     }
 
-    function calcularEnquadramento() {
-      const rba = parseBRL(document.getElementById('enqRba').value);
-      const rendaNaoRural = parseBRL(document.getElementById('enqRendaNaoRural').value);
-      const tipoPessoa = document.getElementById('enqTipoPessoa').value;
-      const possuiCaf = document.getElementById('enqCaf').value === 'sim';
+    function montarPayloadEnquadramento() {
       const modulosRaw = document.getElementById('enqModulos').value;
-      const modulos = modulosRaw === '' ? null : parseFloat(modulosRaw);
-      const maoObraFamiliar = document.getElementById('enqMaoObra').value === 'sim';
+      return {
+        rba: parseBRL(document.getElementById('enqRba').value),
+        rendaNaoRural: parseBRL(document.getElementById('enqRendaNaoRural').value),
+        tipoPessoa: document.getElementById('enqTipoPessoa').value,
+        possuiCaf: document.getElementById('enqCaf').value === 'sim',
+        modulosFiscais: modulosRaw === '' ? null : parseFloat(modulosRaw),
+        maoObraFamiliar: document.getElementById('enqMaoObra').value === 'sim',
+        parametrosMcr: {
+          tetoPequeno: parseFloat(document.getElementById('cfgTetoPequeno').value) || 500000,
+          tetoMedio: parseFloat(document.getElementById('cfgTetoMedio').value) || 3500000,
+          minRuralGeral: parseFloat(document.getElementById('cfgMinRuralGeral').value) || 80,
+          minRuralPronaf: parseFloat(document.getElementById('cfgMinRuralPronaf').value) || 50
+        }
+      };
+    }
 
-      const tetoPequeno = parseFloat(document.getElementById('cfgTetoPequeno').value) || 500000;
-      const tetoMedio = parseFloat(document.getElementById('cfgTetoMedio').value) || 3500000;
-      const minRuralGeral = parseFloat(document.getElementById('cfgMinRuralGeral').value) || 80;
-      const minRuralPronaf = parseFloat(document.getElementById('cfgMinRuralPronaf').value) || 50;
-
+    function calcularEnquadramentoLocal(payload) {
+      const { rba, rendaNaoRural, tipoPessoa, possuiCaf, modulosFiscais, maoObraFamiliar, parametrosMcr } = payload;
+      const { tetoPequeno, tetoMedio, minRuralGeral, minRuralPronaf } = parametrosMcr;
       const rendaTotal = rba + rendaNaoRural;
-      if (rendaTotal <= 0) {
-        document.getElementById('enqResults').style.display = 'none';
-        document.getElementById('btnCopiarParecer').disabled = true;
-        return;
-      }
-
-      const pctRural = (rba / rendaTotal) * 100;
+      const pctRural = rendaTotal > 0 ? (rba / rendaTotal) * 100 : 0;
       const pctNaoRural = 100 - pctRural;
 
-      // Classificação Geral MCR 1-2
       let porte = 'Grande Produtor';
       let porteDesc = '';
 
@@ -1501,51 +1596,84 @@
         porteDesc = `RBA superior a ${formatBRL(tetoMedio)} (MCR 1-2).`;
       }
 
-      // Avaliação PRONAF (MCR 10-2)
       const pronafCriterios = [
         { ok: tipoPessoa === 'PF' || tipoPessoa === 'COOP', txt: tipoPessoa === 'PJ' ? 'PRONAF exige Pessoa Física (ou cooperativa da agricultura familiar)' : 'Tipo de beneficiário compatível' },
         { ok: possuiCaf, txt: possuiCaf ? 'CAF / DAP ativa informada' : 'Exige CAF / DAP ativa' },
         { ok: rba <= tetoPequeno, txt: `RBA ${rba <= tetoPequeno ? 'dentro' : 'acima'} do teto de ${formatBRL(tetoPequeno)}` },
         { ok: pctRural >= minRuralPronaf, txt: `Renda agropecuária de ${pctRural.toFixed(1)}% (mínimo ${minRuralPronaf}%)` },
-        { ok: modulos === null ? true : modulos <= 4, txt: modulos === null ? 'Área não informada (regra geral: até 4 módulos fiscais)' : `Área de ${modulos} módulos fiscais (limite geral: 4)` },
+        { ok: modulosFiscais === null ? true : modulosFiscais <= 4, txt: modulosFiscais === null ? 'Área não informada (regra geral: até 4 módulos fiscais)' : `Área de ${modulosFiscais} módulos fiscais (limite geral: 4)` },
         { ok: maoObraFamiliar, txt: maoObraFamiliar ? 'Mão de obra familiar e residência atendidas' : 'Exige mão de obra predominantemente familiar' }
       ];
-      const elegivelPronaf = pronafCriterios.every(c => c.ok);
 
-      // Avaliação PRONAMP (MCR 8-1)
       const pronampCriterios = [
         { ok: tipoPessoa === 'PF' || tipoPessoa === 'PJ', txt: tipoPessoa === 'COOP' ? 'PRONAMP é voltado a produtores rurais PF/PJ' : 'Tipo de beneficiário compatível (PF/PJ)' },
         { ok: rba <= tetoMedio, txt: `RBA ${rba <= tetoMedio ? 'dentro' : 'acima'} do teto de ${formatBRL(tetoMedio)}` },
         { ok: pctRural >= minRuralGeral, txt: `Renda agropecuária de ${pctRural.toFixed(1)}% (mínimo ${minRuralGeral}%)` }
       ];
-      const elegivelPronamp = pronampCriterios.every(c => c.ok);
 
-      // Demais Produtores / BNDES Agro / Moderfrota
       const empresarialCriterios = [
         { ok: true, txt: `Enquadrado como ${porte} no MCR 1-2` },
-        { ok: true, txt: 'Elegível a linhas de investimento (ex: BNDES Finame Agrícola, Moderfrota, PCA, RenovAgro) conforme condições do agente financeiro' }
+        { ok: true, txt: 'Elegível a linhas de investimento (Finame Agrícola, Moderfrota, PCA, RenovAgro) conforme política do agente financeiro' }
       ];
 
-      document.getElementById('enqPorteTitulo').textContent = porte;
-      document.getElementById('enqPorteDesc').textContent = porteDesc;
-      document.getElementById('resRba').textContent = formatBRL(rba);
-      document.getElementById('resTotal').textContent = formatBRL(rendaTotal);
-      document.getElementById('resPctRural').textContent = `${pctRural.toFixed(1)}%`;
+      return {
+        porte,
+        porteDesc,
+        rba,
+        rendaNaoRural,
+        rendaTotal,
+        pctRural,
+        programas: [
+          { nome: 'PRONAF (MCR 10-2)', elegivel: pronafCriterios.every(c => c.ok), criterios: pronafCriterios },
+          { nome: 'PRONAMP (MCR 8-1)', elegivel: pronampCriterios.every(c => c.ok), criterios: pronampCriterios },
+          { nome: 'Demais Produtores / BNDES', elegivel: true, criterios: empresarialCriterios }
+        ]
+      };
+    }
 
-      const programas = [
-        { nome: 'PRONAF (MCR 10-2)', ok: elegivelPronaf, criterios: pronafCriterios },
-        { nome: 'PRONAMP (MCR 8-1)', ok: elegivelPronamp, criterios: pronampCriterios },
-        { nome: 'Demais Produtores / BNDES', ok: true, criterios: empresarialCriterios }
-      ];
+    async function calcularEnquadramento(consultarBack = false) {
+      const payload = montarPayloadEnquadramento();
+      if (payload.rba + payload.rendaNaoRural <= 0) {
+        document.getElementById('enqResults').style.display = 'none';
+        document.getElementById('btnCopiarParecer').disabled = true;
+        return;
+      }
 
-      document.getElementById('enqProgramsGrid').innerHTML = programas.map(p => `
-        <div class="program-card ${p.ok ? 'eligible' : ''}">
+      let resultado = null;
+
+      if (consultarBack && API_CONFIG.useBackendFirst) {
+        try {
+          resultado = await apiFetch(`${API_CONFIG.baseUrl}${API_CONFIG.endpoints.enquadramento}`, {
+            method: 'POST',
+            body: JSON.stringify(payload)
+          });
+        } catch (_) {
+          // Fallback automático para o cálculo local
+        }
+      }
+
+      if (!resultado || !resultado.porte || !Array.isArray(resultado.programas)) {
+        resultado = calcularEnquadramentoLocal(payload);
+      }
+
+      renderizarEnquadramento(resultado);
+    }
+
+    function renderizarEnquadramento(res) {
+      document.getElementById('enqPorteTitulo').textContent = res.porte;
+      document.getElementById('enqPorteDesc').textContent = res.porteDesc;
+      document.getElementById('resRba').textContent = formatBRL(res.rba);
+      document.getElementById('resTotal').textContent = formatBRL(res.rendaTotal);
+      document.getElementById('resPctRural').textContent = `${Number(res.pctRural).toFixed(1)}%`;
+
+      document.getElementById('enqProgramsGrid').innerHTML = res.programas.map(p => `
+        <div class="program-card ${p.elegivel ? 'eligible' : ''}">
           <div class="program-card-head">
-            <h3>${p.nome}</h3>
-            <span class="badge ${p.ok ? 'badge-ok' : 'badge-warn'}">${p.ok ? 'Elegível' : 'Não Elegível'}</span>
+            <h3>${escapeHtml(p.nome)}</h3>
+            <span class="badge ${p.elegivel ? 'badge-ok' : 'badge-warn'}">${p.elegivel ? 'Elegível' : 'Não Elegível'}</span>
           </div>
           <ul class="criteria-list">
-            ${p.criterios.map(c => `<li><span>${c.ok ? '✅' : '❌'}</span><span>${c.txt}</span></li>`).join('')}
+            ${p.criterios.map(c => `<li><span>${c.ok ? '✅' : '❌'}</span><span>${escapeHtml(c.txt)}</span></li>`).join('')}
           </ul>
         </div>
       `).join('');
@@ -1554,22 +1682,15 @@
       document.getElementById('btnCopiarParecer').disabled = false;
 
       ultimoParecerTexto = [
-        `ENQUADRAMENTO DE CRÉDITO RURAL (MCR)`,
-        `Classificação (MCR 1-2): ${porte}`,
-        `RBA: ${formatBRL(rba)} | Renda Não Rural: ${formatBRL(rendaNaoRural)} | Total: ${formatBRL(rendaTotal)} (${pctRural.toFixed(1)}% agropecuária)`,
-        `PRONAF (MCR 10-2): ${elegivelPronaf ? 'Elegível' : 'Não elegível'}`,
-        `PRONAMP (MCR 8-1): ${elegivelPronamp ? 'Elegível' : 'Não elegível'}`,
-        `Demais Produtores / BNDES: Elegível`
+        `CFI — CAPITAL FARM INSIGHTS | ENQUADRAMENTO MCR`,
+        `Classificação (MCR 1-2): ${res.porte}`,
+        `RBA: ${formatBRL(res.rba)} | Renda Não Rural: ${formatBRL(res.rendaNaoRural)} | Total: ${formatBRL(res.rendaTotal)} (${Number(res.pctRural).toFixed(1)}% agropecuária)`,
+        ...res.programas.map(p => `${p.nome}: ${p.elegivel ? 'Elegível' : 'Não elegível'}`)
       ].join('\n');
     }
 
     function limparEnquadramento() {
-      document.getElementById('enqRba').value = '';
-      document.getElementById('enqRendaNaoRural').value = '';
-      document.getElementById('enqModulos').value = '';
-      document.getElementById('enqCaf').value = 'nao';
-      document.getElementById('enqMaoObra').value = 'sim';
-      document.getElementById('enqTipoPessoa').value = 'PF';
+      document.getElementById('formEnquadramento').reset();
       document.getElementById('enqResults').style.display = 'none';
       document.getElementById('btnCopiarParecer').disabled = true;
       ultimoParecerTexto = '';
